@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+  <head>
+    <base target="_top" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoFPD - Form Permintaan Data</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Material Symbols Outlined -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                blue: '#002657',
+                'blue-hover': '#001a3d',
+                'blue-light': '#003375',
+                green: '#30f101',
+                'green-hover': '#28cd00',
+                'green-light': '#80fb61',
+                bg: '#f8fafc',
+                card: '#ffffff',
+              },
+            },
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+
+      .sidebar-expanded {
+        width: 280px;
+      }
+      .sidebar-collapsed {
+        width: 80px;
+      }
+      .sidebar-collapsed .nav-text,
+      .sidebar-collapsed #logo-full {
+        display: none !important;
+      }
+      .sidebar-collapsed #sidebarFooterBar {
+        flex-direction: column;
+        align-items: center;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+      .sidebar-collapsed #sidebar-header-row,
+      .sidebar-collapsed #btnDarkModeToggle {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+      }
+
+      /* Dark Mode overrides (True Black) */
+      html.dark,
+      html.dark body {
+        background-color: #000000 !important;
+        color: #f5f5f5 !important;
+      }
+      html.dark ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      html.dark ::-webkit-scrollbar-thumb {
+        background: #2e2e2e;
+      }
+      html.dark aside#sidebar,
+      html.dark header,
+      html.dark .m3-card,
+      html.dark #authGateOverlay > div {
+        background-color: #0a0a0a !important;
+        border-color: #262626 !important;
+        color: #f5f5f5 !important;
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7) !important;
+      }
+      html.dark main {
+        background-color: #000000 !important;
+      }
+      html.dark .bg-white {
+        background-color: #0f0f0f !important;
+      }
+      html.dark .bg-slate-50,
+      html.dark .bg-slate-50\/70,
+      html.dark .bg-slate-100 {
+        background-color: #171717 !important;
+      }
+      html.dark .border-slate-100,
+      html.dark .border-slate-200,
+      html.dark .border-slate-300 {
+        border-color: #262626 !important;
+      }
+      html.dark .text-slate-900,
+      html.dark .text-slate-800,
+      html.dark .text-slate-700 {
+        color: #f5f5f5 !important;
+      }
+      html.dark .text-slate-600,
+      html.dark .text-slate-500 {
+        color: #a3a3a3 !important;
+      }
+      html.dark .text-slate-400 {
+        color: #737373 !important;
+      }
+      html.dark .text-brand-blue {
+        color: #ffffff !important;
+      }
+      html.dark input:not([type='checkbox']):not([type='radio']),
+      html.dark select,
+      html.dark textarea {
+        background-color: #0f0f0f !important;
+        color: #f5f5f5 !important;
+        border-color: #2e2e2e !important;
+      }
+      html.dark .nav-item-active {
+        background-color: #171717 !important;
+        color: #30f101 !important;
+        box-shadow: inset 0 0 0 1px #2e2e2e !important;
+      }
+      html.dark .btn-primary-brand {
+        background-color: #1a1a1a !important;
+        color: #ffffff !important;
+        border: 1px solid #2e2e2e !important;
+      }
+      html.dark .btn-primary-brand:hover:not(:disabled) {
+        background-color: #262626 !important;
+      }
+      html.dark .bg-amber-50 {
+        background-color: rgba(245, 158, 11, 0.12) !important;
+        border-color: rgba(245, 158, 11, 0.3) !important;
+      }
+      html.dark .bg-blue-50 {
+        background-color: #171717 !important;
+        border-color: #2e2e2e !important;
+      }
+
+      .nav-item-active {
+        background-color: #002657 !important;
+        color: #30f101 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 12px rgba(0, 38, 87, 0.15);
+      }
+      .nav-item-active .material-symbols-outlined,
+      .nav-item-active .nav-text {
+        color: #30f101 !important;
+      }
+
+      .btn-primary-brand {
+        background-color: #002657;
+        color: #ffffff;
+        transition: all 0.25s ease-in-out;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary-brand:hover:not(:disabled) {
+        background-color: #001a3d;
+        box-shadow: 0 0 12px rgba(48, 241, 1, 0.4);
+      }
+      .btn-primary-brand:disabled {
+        background-color: #cbd5e1;
+        color: #64748b;
+        cursor: not-allowed;
+      }
+      .btn-primary-brand:not(:disabled)::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: #30f101;
+      }
+
+      .m3-card {
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 20px -2px rgba(0, 38, 87, 0.05);
+      }
+
+      .m3-chip-active {
+        background-color: #dcfce7;
+        color: #15803d;
+        border: 1px solid #86efac;
+      }
+      .m3-chip-pending {
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+      }
+      .m3-chip-inactive {
+        background-color: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+      }
+      .m3-chip-info {
+        background-color: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #93c5fd;
+      }
+
+      @keyframes modalScaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.96) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .animate-scaleIn {
+        animation: modalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @media (max-width: 768px) {
+        #sidebar {
+          position: fixed;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          transform: translateX(-100%);
+        }
+        #sidebar.mobile-open {
+          transform: translateX(0);
+          width: 280px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="h-full overflow-hidden flex">
+    <!-- AUTH GATE OVERLAY -->
+    <div id="authGateOverlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 md:p-7 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-brand-blue text-brand-green flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+            FPD
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-brand-blue">AutoFPD</h2>
+            <p class="text-xs text-slate-500">Autentikasi akun Google / Gmail Anda.</p>
+          </div>
+        </div>
+
+        <div id="authBootLoader" class="py-5 text-center space-y-2.5">
+          <div class="w-7 h-7 mx-auto rounded-full border-2 border-slate-200 border-t-brand-blue animate-spin"></div>
+          <p class="text-xs font-medium text-slate-600">Mendeteksi akun Google Anda...</p>
+        </div>
+
+        <div id="authManualBox" class="hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-slate-700 leading-relaxed">
+            Masukkan alamat <b>Gmail / Google Workspace</b> Anda untuk melanjutkan.
+            <span class="block mt-1 text-[11px] text-slate-500">
+              *Requestor &amp; Atasan tidak perlu didaftarkan sebelumnya; role Admin / Data Custodian / Approver terdeteksi otomatis.
+            </span>
+          </div>
+
+          <form onsubmit="handleManualAuthSubmit(event)" class="space-y-3">
+            <div>
+              <label for="authEmailInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Email Gmail</label>
+              <input
+                type="email"
+                id="authEmailInput"
+                required
+                placeholder="nama@gmail.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue"
+              />
+            </div>
+            <button
+              type="submit"
+              id="btnAuthSubmit"
+              class="w-full btn-primary-brand py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-base">login</span>
+              Masuk ke AutoFPD
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE BACKDROP -->
+    <div
+      id="mobileBackdrop"
+      onclick="toggleMobileSidebar(false)"
+      class="hidden fixed inset-0 z-20 bg-slate-900/40 backdrop-blur-[1px] md:hidden"
+    ></div>
+
+    <!-- SIDEBAR DRAWER -->
+    <aside
+      id="sidebar"
+      class="sidebar-expanded bg-white h-screen flex flex-col border-r border-slate-200 transition-all duration-300 ease-in-out z-30 shrink-0 select-none"
+    >
+      <div id="sidebar-header-row" class="h-20 flex items-center justify-between px-4 border-b border-slate-100">
+        <div id="logo-full" class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-brand-blue text-brand-green flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+            FPD
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm font-extrabold text-brand-blue tracking-tight">AutoFPD</div>
+            <div class="text-[10px] font-semibold text-slate-400">Bank Muamalat</div>
+          </div>
+        </div>
+
+        <button
+          id="sidebar-toggle-btn"
+          onclick="toggleSidebar()"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-brand-blue transition-colors focus:outline-none"
+          title="Perkecil / Perluas Sidebar"
+        >
+          <span class="material-symbols-outlined text-xl" id="toggle-icon">menu_open</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 py-4 px-3 space-y-2 overflow-y-auto">
+        <div class="pt-1 pb-1 px-3 nav-text">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu Utama</span>
+        </div>
+
+        <button
+          type="button"
+          id="nav-submit-fpd"
+          onclick="switchTab('form')"
+          class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl nav-item-active font-bold text-sm transition-all duration-200"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-2xl shrink-0">description</span>
+            <span class="nav-text whitespace-nowrap overflow-hidden font-bold">Submit FPD</span>
+          </div>
+          <span class="nav-dot w-2 h-2 rounded-full bg-brand-green shrink-0 nav-text"></span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-riwayat"
+          onclick="switchTab('riwayat')"
+          class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 hover:text-brand-blue font-semibold text-sm transition-all duration-200"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-2xl shrink-0">inbox</span>
+            <span class="nav-text whitespace-nowrap overflow-hidden">Daftar Pengajuan</span>
+          </div>
+          <span id="navBadgeCount" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-extrabold nav-text">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-panduan"
+          onclick="openClassificationModal()"
+          class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 hover:text-brand-blue font-semibold text-sm transition-all duration-200"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-2xl shrink-0">shield_person</span>
+            <span class="nav-text whitespace-nowrap overflow-hidden">Klasifikasi CDE &amp; Pribadi</span>
+          </div>
+        </button>
+
+        <!-- ADMIN SECTION -->
+        <div id="adminNavSection" class="hidden space-y-2">
+          <div class="pt-4 pb-1 px-3 nav-text">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Admin</span>
+          </div>
+
+          <button
+            type="button"
+            id="nav-users"
+            onclick="switchTab('users')"
+            class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 hover:text-brand-blue font-semibold text-sm transition-all duration-200"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-2xl shrink-0">manage_accounts</span>
+              <span class="nav-text whitespace-nowrap overflow-hidden">Manajemen Role</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            id="nav-audit"
+            onclick="switchTab('audit')"
+            class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 hover:text-brand-blue font-semibold text-sm transition-all duration-200"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-2xl shrink-0">policy</span>
+              <span class="nav-text whitespace-nowrap overflow-hidden">Audit Trail</span>
+            </div>
+          </button>
+        </div>
+      </nav>
+
+      <div id="sidebarFooterBar" class="p-3 border-t border-slate-100 shrink-0 flex items-center gap-2">
+        <button
+          type="button"
+          id="btnDarkModeToggle"
+          onclick="toggleDarkMode()"
+          title="Mode Gelap (Dark Mode)"
+          class="flex-1 min-w-0 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-brand-blue font-semibold text-sm transition-colors"
+        >
+          <span id="darkModeIcon" class="material-symbols-outlined text-xl shrink-0 block leading-none">dark_mode</span>
+          <span id="darkModeLabel" class="nav-text whitespace-nowrap overflow-hidden">Mode Gelap</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
+      <!-- Top Header Bar -->
+      <header class="h-20 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between z-10 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            onclick="toggleMobileSidebar(true)"
+            class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+            title="Buka Menu"
+          >
+            <span class="material-symbols-outlined text-xl">menu</span>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1 text-xs font-semibold text-slate-400 mb-0.5 truncate">
+              <span>AutoFPD</span>
+              <span class="material-symbols-outlined text-sm">chevron_right</span>
+              <span id="breadcrumb-active" class="text-brand-blue font-bold truncate">Form Permintaan Data</span>
+            </div>
+            <h1 id="page-title" class="text-lg md:text-xl font-bold text-brand-blue tracking-tight truncate">
+              Pengajuan Form Permintaan Data (FPD)
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="flex items-center gap-2.5 select-none">
+            <div
+              id="headerUserInitials"
+              class="w-9 h-9 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-xs shadow-sm border-2 border-brand-green shrink-0"
+            >
+              --
+            </div>
+            <div class="hidden sm:block text-left max-w-[220px] leading-tight space-y-0.5">
+              <p id="headerUserName" class="text-xs font-bold text-slate-800 truncate">Memuat akun...</p>
+              <p id="headerUserRole" class="text-[11px] text-emerald-700 font-semibold truncate">-</p>
+              <p id="headerUserEmail" class="text-[11px] text-slate-500 truncate">-</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Canvas -->
+      <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-slate-50">
+        <!-- VIEW 1: FORM SUBMIT FPD -->
+        <section id="view-form" class="space-y-6 max-w-5xl mx-auto pb-12">
+          <div class="m3-card p-4 md:p-5 border-l-4 border-l-brand-blue flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl">assignment_add</span>
+              </div>
+              <div>
+                <h2 class="text-sm font-bold text-brand-blue">Pengajuan Form Permintaan Data (FPD)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Setelah disubmit, sistem otomatis mengirim link approval ke email Atasan Requestor sebelum diteruskan ke Data Custodian.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <form id="fpdForm" onsubmit="handleFpdSubmit(event)" class="space-y-6">
+            <!-- SECTION 1: IDENTITAS REQUESTOR -->
+            <div class="m3-card p-5 md:p-6 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">1</span>
+                <div>
+                  <h3 class="text-sm font-bold text-brand-blue">Identitas Requestor</h3>
+                  <p class="text-[11px] text-slate-400">Minimal level staff sesuai ketentuan FPD</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="reqNama" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
+                  <input type="text" id="reqNama" required placeholder="Contoh: Ahmad Fauzi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                </div>
+                <div>
+                  <label for="reqNik" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">NIK *</label>
+                  <input type="text" id="reqNik" required placeholder="Contoh: 202401001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                </div>
+                <div>
+                  <label for="reqDivisi" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Divisi / Unit Kerja *</label>
+                  <input type="text" id="reqDivisi" required placeholder="Contoh: Business Intelligence Unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="reqEmail" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email Requestor *</label>
+                    <input type="email" id="reqEmail" required placeholder="nama@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                  </div>
+                  <div>
+                    <label for="reqHp" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">No. HP *</label>
+                    <input type="text" id="reqHp" required placeholder="08123456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- ATASAN REQUESTOR (INPUT MANUAL) -->
+              <div class="pt-3 border-t border-slate-100">
+                <div class="text-xs font-bold text-brand-blue mb-3 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">supervisor_account</span>
+                  Atasan / Pejabat Divisi Requestor (Diisi Manual — Menerima Email Approval)
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label for="atasanNama" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Atasan *</label>
+                    <input type="text" id="atasanNama" required placeholder="Nama Pejabat Atasan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label for="atasanNik" class="block text-[11px] font-bold text-slate-700 mb-1">NIK Atasan *</label>
+                    <input type="text" id="atasanNik" required placeholder="NIK Atasan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label for="atasanDivisi" class="block text-[11px] font-bold text-slate-700 mb-1">Divisi / Unit Atasan *</label>
+                    <input type="text" id="atasanDivisi" required placeholder="Divisi / Unit Kerja" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label for="atasanEmail" class="block text-[11px] font-bold text-slate-700 mb-1">Email Gmail Atasan *</label>
+                    <input type="email" id="atasanEmail" required placeholder="atasan@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 2: TUJUAN & FREKUENSI -->
+            <div class="m3-card p-5 md:p-6 space-y-5">
+              <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">2</span>
+                <div>
+                  <h3 class="text-sm font-bold text-brand-blue">Tujuan &amp; Frekuensi Permintaan Data</h3>
+                  <p class="text-[11px] text-slate-400">Periode penggunaan data maksimum adalah 1 tahun</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="tujuanPermintaan" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tujuan Permintaan Data *</label>
+                <textarea id="tujuanPermintaan" rows="2" required placeholder="Jelaskan kebutuhan bisnis/analisis/pelaporan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800"></textarea>
+              </div>
+
+              <div class="space-y-3">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Permintaan Data Berulang / Tidak Berulang *</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-blue">
+                    <input type="radio" name="isBerulang" value="Tidak Berulang" checked onchange="toggleRecurringFields()" class="w-4 h-4 text-brand-blue" />
+                    <div>
+                      <div class="text-xs font-bold text-slate-800">Tidak Berulang (One-Time)</div>
+                      <div class="text-[11px] text-slate-400">Penarikan data satu kali</div>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-blue">
+                    <input type="radio" name="isBerulang" value="Berulang" onchange="toggleRecurringFields()" class="w-4 h-4 text-brand-blue" />
+                    <div>
+                      <div class="text-xs font-bold text-slate-800">Berulang (Scheduled)</div>
+                      <div class="text-[11px] text-slate-400">Harian / Mingguan / Bulanan</div>
+                    </div>
+                  </label>
+                </div>
+
+                <div id="recurringPanel" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                  <div class="flex flex-wrap gap-3">
+                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                      <input type="radio" name="frekuensiDetail" value="Harian" /> <span>Harian</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                      <input type="radio" name="frekuensiDetail" value="Mingguan" /> <span>Mingguan</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                      <input type="radio" name="frekuensiDetail" value="Bulanan" /> <span>Bulanan</span>
+                    </label>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                      <label for="tglMulai" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Mulai</label>
+                      <input type="date" id="tglMulai" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                    </div>
+                    <div>
+                      <label for="tglBerakhir" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Berakhir</label>
+                      <input type="date" id="tglBerakhir" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                    </div>
+                    <div>
+                      <label for="hariPengiriman" class="block text-[11px] font-bold text-slate-700 mb-1">Hari Pengiriman</label>
+                      <input type="text" id="hariPengiriman" placeholder="Misal: Setiap Senin" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                    </div>
+                    <div>
+                      <label for="waktuPengiriman" class="block text-[11px] font-bold text-slate-700 mb-1">Waktu Pengiriman</label>
+                      <input type="time" id="waktuPengiriman" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 3: PENGGUNA, MEDIA & PENERIMA -->
+            <div class="m3-card p-5 md:p-6 space-y-5">
+              <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">3</span>
+                <div>
+                  <h3 class="text-sm font-bold text-brand-blue">Pengguna, Periode &amp; Media Pengiriman</h3>
+                  <p class="text-[11px] text-slate-400">Menentukan aturan akses dan distribusi hasil penarikan data</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Pengguna Data *</label>
+                  <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer">
+                    <input type="checkbox" name="penggunaData" value="Internal Bank Muamalat" /> <span>Internal Bank Muamalat</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer">
+                    <input type="checkbox" name="penggunaData" value="Regulator/Permintaan Khusus" /> <span>Regulator / Permintaan Khusus</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer">
+                    <input type="checkbox" name="penggunaData" value="External Bank Muamalat" /> <span>External Bank Muamalat</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 text-xs font-medium text-slate-700 cursor-pointer">
+                    <input type="checkbox" name="penggunaData" value="Non-Disclosure Agreement" /> <span>Non-Disclosure Agreement (NDA)</span>
+                  </label>
+                </div>
+
+                <div class="space-y-4">
+                  <div>
+                    <label for="periodePenggunaan" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Periode Penggunaan Data *</label>
+                    <input type="text" id="periodePenggunaan" required placeholder="Contoh: 1 Jan 2027 - 31 Des 2027 (Maks. 1 Tahun)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Media Pengiriman Data *</label>
+                    <div class="flex flex-wrap gap-2.5">
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="checkbox" name="mediaPengiriman" value="Email" /> <span>Email</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="checkbox" name="mediaPengiriman" value="NAS" /> <span>NAS</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="checkbox" name="mediaPengiriman" value="Drive Bank Muamalat" checked /> <span>Drive Bank Muamalat (Sharing Access)</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="listPenerima" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  List Email Penerima Sharing Access <span class="text-slate-400 font-normal normal-case">(pisahkan dengan koma jika lebih dari 1)</span>
+                </label>
+                <input type="text" id="listPenerima" placeholder="user1@gmail.com, user2@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+              </div>
+            </div>
+
+            <!-- SECTION 4: KLASIFIKASI & DETAIL -->
+            <div class="m3-card p-5 md:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">4</span>
+                  <div>
+                    <h3 class="text-sm font-bold text-brand-blue">Klasifikasi &amp; Spesifikasi Data</h3>
+                    <p class="text-[11px] text-slate-400">Keamanan pengiriman menggunakan Google Drive Sharing Access</p>
+                  </div>
+                </div>
+                <button type="button" onclick="openClassificationModal()" class="text-xs font-bold text-brand-blue hover:underline flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">info</span> Lihat Daftar CDE &amp; Data Pribadi
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-blue">
+                  <input type="checkbox" name="jenisData" value="Critical Data Element" class="mt-0.5" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Critical Data Element</div>
+                    <div class="text-[11px] text-slate-400">Data sensitif nasabah / korporasi</div>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-blue">
+                  <input type="checkbox" name="jenisData" value="Data Pribadi" class="mt-0.5" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Data Pribadi</div>
+                    <div class="text-[11px] text-slate-400">Bersifat Umum / Spesifik</div>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-blue">
+                  <input type="checkbox" name="jenisData" value="Data Summary" class="mt-0.5" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Data Summary</div>
+                    <div class="text-[11px] text-slate-400">Data agregat tanpa PII/CDE</div>
+                  </div>
+                </label>
+              </div>
+
+              <div>
+                <label for="kriteriaPopulasi" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kriteria Populasi Permintaan Data *</label>
+                <textarea id="kriteriaPopulasi" rows="3" required placeholder="Contoh: Nasabah tabungan aktif per posisi akhir bulan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium"></textarea>
+              </div>
+
+              <div>
+                <label for="detailKolom" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Detail Kolom / Informasi Permintaan Data *</label>
+                <textarea id="detailKolom" rows="3" required placeholder="Contoh: No_CIF, Nama_Nasabah, Kode_Cabang, Saldo_Akhir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium"></textarea>
+              </div>
+            </div>
+
+            <!-- SECTION 5: DISCLAIMER & SUBMIT -->
+            <div class="m3-card p-5 md:p-6 space-y-4">
+              <div class="p-4 rounded-xl bg-blue-50 border border-blue-100 text-xs text-slate-700 space-y-1.5">
+                <div class="font-bold text-brand-blue flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">gavel</span>
+                  Disclaimer &amp; Ketentuan Penggunaan Data
+                </div>
+                <p class="leading-relaxed">
+                  Kami akan menjaga, merahasiakan dan tidak menggunakan data ini untuk keperluan apapun diluar kebutuhan tersebut dan bila terjadi pelanggaran maka dapat dikenakan sanksi sesuai dengan ketentuan yang berlaku pada Bank Muamalat atau perjanjian kerjasama yang berlaku.
+                </p>
+              </div>
+
+              <label class="flex items-start gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" id="agreeDisclaimer" required class="mt-0.5" />
+                <span>Saya menyetujui Disclaimer di atas dan menyatakan seluruh data pengajuan sudah benar.</span>
+              </label>
+
+              <div id="formErrBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+              <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-slate-100">
+                <button type="reset" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100">
+                  Reset Form
+                </button>
+                <button type="submit" id="btnSubmitFpd" class="btn-primary-brand px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">send</span>
+                  <span>Submit Pengajuan FPD</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- VIEW 2: DAFTAR PENGAJUAN -->
+        <section id="view-riwayat" class="hidden space-y-6 max-w-6xl mx-auto pb-12">
+          <div class="m3-card p-5 md:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+              <div>
+                <h2 class="text-base font-bold text-brand-blue">Daftar Pengajuan FPD</h2>
+                <p id="riwayatSubtitle" class="text-xs text-slate-500">Menampilkan pengajuan sesuai hak akses Anda</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="loadRequestsList()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">refresh</span>
+                  Refresh
+                </button>
+                <button type="button" onclick="switchTab('form')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">add</span>
+                  Buat FPD
+                </button>
+              </div>
+            </div>
+
+            <div id="riwayatLoader" class="hidden py-10 text-center text-xs text-slate-500">Memuat data pengajuan...</div>
+            <div id="riwayatEmpty" class="hidden py-10 text-center text-slate-400 text-xs">Belum ada pengajuan FPD yang sesuai dengan akun Anda.</div>
+            <div id="riwayatTableWrap" class="hidden overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase text-[10px] tracking-wider">
+                    <th class="py-3 px-3 font-bold">No. Form</th>
+                    <th class="py-3 px-3 font-bold">Requestor</th>
+                    <th class="py-3 px-3 font-bold">Atasan</th>
+                    <th class="py-3 px-3 font-bold">Jenis Data</th>
+                    <th class="py-3 px-3 font-bold">Status</th>
+                    <th class="py-3 px-3 font-bold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="riwayatTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MANAJEMEN ROLE (ADMIN) -->
+        <section id="view-users" class="hidden space-y-6 max-w-5xl mx-auto pb-12">
+          <div class="m3-card p-5 md:p-6 space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h2 class="text-base font-bold text-brand-blue">Manajemen Pengguna &amp; Role</h2>
+              <p class="text-xs text-slate-500">Daftarkan email Gmail untuk role Admin, Data Custodian, dan 4 Pejabat Approver</p>
+            </div>
+
+            <form onsubmit="handleSaveUser(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div class="md:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Email Gmail *</label>
+                <input type="email" id="uEmail" required placeholder="pejabat@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama *</label>
+                <input type="text" id="uNama" required placeholder="Nama Pejabat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Role *</label>
+                <select id="uRole" onchange="toggleJabatanSelect()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                  <option value="data-custodian">data-custodian</option>
+                  <option value="approver">approver</option>
+                  <option value="admin">admin</option>
+                </select>
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Jabatan</label>
+                <select id="uJabatanSelect" class="hidden w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                  <option value="Enterprise Data Management & Data Governance Div. Head">EDM &amp; Data Governance Div. Head</option>
+                  <option value="Information Security Div. Head">Information Security Div. Head</option>
+                  <option value="Analytics & AI Innovation Div. Head">Analytics &amp; AI Innovation Div. Head</option>
+                  <option value="Data & Analytics Group Head">Data &amp; Analytics Group Head</option>
+                </select>
+                <input type="text" id="uJabatanText" placeholder="Misal: Data Custodian" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div class="md:col-span-2">
+                <button type="submit" class="w-full btn-primary-brand py-2 px-3 rounded-xl font-bold text-xs">Simpan Role</button>
+              </div>
+            </form>
+
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase text-[10px]">
+                    <th class="py-2.5 px-3 font-bold">Email</th>
+                    <th class="py-2.5 px-3 font-bold">Nama</th>
+                    <th class="py-2.5 px-3 font-bold">Role</th>
+                    <th class="py-2.5 px-3 font-bold">Jabatan</th>
+                    <th class="py-2.5 px-3 font-bold">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: AUDIT TRAIL (ADMIN) -->
+        <section id="view-audit" class="hidden space-y-6 max-w-5xl mx-auto pb-12">
+          <div class="m3-card p-5 md:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-base font-bold text-brand-blue">Audit Trail Aktivitas</h2>
+                <p class="text-xs text-slate-500">Riwayat seluruh aksi submit, approval, dan sharing access</p>
+              </div>
+              <button type="button" onclick="loadAuditTrail()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Refresh</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase text-[10px]">
+                    <th class="py-2.5 px-3 font-bold">Waktu</th>
+                    <th class="py-2.5 px-3 font-bold">Actor</th>
+                    <th class="py-2.5 px-3 font-bold">Aksi</th>
+                    <th class="py-2.5 px-3 font-bold">No. Form</th>
+                    <th class="py-2.5 px-3 font-bold">Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAL: DETAIL & AKSI FPD -->
+    <div id="detailModal" onclick="if (event.target === this) closeModal('detailModal')" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+      <div class="m3-card animate-scaleIn w-full max-w-3xl p-6 shadow-2xl max-h-[90vh] flex flex-col">
+        <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-100 shrink-0">
+          <div>
+            <h3 id="detailTitle" class="text-base font-bold text-brand-blue">Detail FPD</h3>
+            <p id="detailStatusText" class="text-xs text-slate-500 mt-0.5">-</p>
+          </div>
+          <button type="button" onclick="closeModal('detailModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <div id="detailBody" class="space-y-4 overflow-y-auto pr-1 text-xs flex-1"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: KLASIFIKASI CDE -->
+    <div id="classificationModal" onclick="if (event.target === this) closeModal('classificationModal')" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+      <div class="m3-card animate-scaleIn w-full max-w-3xl p-6 shadow-2xl">
+        <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-base font-bold text-brand-blue">Daftar Critical Data Element (CDE) &amp; Data Pribadi</h3>
+            <p class="text-[11px] text-slate-500">Referensi sesuai template Form Permintaan Data</p>
+          </div>
+          <button type="button" onclick="closeModal('classificationModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs max-h-[65vh] overflow-y-auto pr-1">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-bold text-brand-blue">CDE - Perseorangan</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li>Nama Nasabah, NIK/Nomor Identitas, Alamat, Tgl Lahir/Umur</li>
+              <li>Nomor Telepon, Nama Ibu Kandung, Alamat E-mail</li>
+              <li>Nomor CIF, Nomor Rekening (All Product), User ID Nasabah</li>
+              <li>Nomor Kartu (Debit/Kredit), Expired Date, CVV, NPWP, Saldo &amp; Frekuensi Transaksi</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-bold text-brand-blue">CDE - Korporasi / Badan Usaha</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li>Nama &amp; Alamat Korporasi, Identitas Direksi/Komisaris/Pemegang Saham</li>
+              <li>Nomor CIF, Nomor Rekening, User ID Korporasi, Kartu, NPWP</li>
+              <li>SIUP, TDP, NIB, NPPKP, Outstanding Balance, Frekuensi Transaksi</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-bold text-brand-blue">Data Pribadi - Bersifat Umum</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li>Nama Lengkap, Jenis Kelamin, Kewarganegaraan, Agama, Status Perkawinan</li>
+              <li>NIK, Alamat, Tgl Lahir/Umur, Telepon, Ibu Kandung, E-mail</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-bold text-brand-blue">Data Pribadi - Bersifat Spesifik</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li>Kesehatan, Biometrik, Genetika, Catatan Kejahatan, Data Anak</li>
+              <li>Data Keuangan Pribadi, Rekening, Kartu, CIF, Penghasilan, Credit Score, Agunan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const INITIAL_PARAMS = <?!= typeof INITIAL_PARAMS !== 'undefined' ? INITIAL_PARAMS : '{}' ?>;
+      let CURRENT_USER = null;
+      let CACHED_ITEMS = [];
+      let ACTIVE_TOKEN_APPROVAL = null;
+
+      function isGasEnv() {
+        return typeof google !== 'undefined' && google.script && google.script.run;
+      }
+
+      function callGas(fnName, ...args) {
+        return new Promise((resolve, reject) => {
+          if (!isGasEnv()) {
+            reject(new Error('Mode preview lokal: google.script.run tidak tersedia.'));
+            return;
+          }
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : String(err))))
+            [fnName](...args);
+        });
+      }
+
+      async function bootApp(manualEmail = '') {
+        if (!isGasEnv()) {
+          // Local file preview fallback
+          applyUserContext({
+            email: 'preview@bankmuamalat.co.id',
+            nama: 'Preview User',
+            role: 'admin',
+            jabatan: 'Administrator (Local Preview)',
+          });
+          return;
+        }
+        try {
+          const res = await callGas('getBootstrapContext', manualEmail);
+          if (!res.authenticated) {
+            document.getElementById('authBootLoader').classList.add('hidden');
+            document.getElementById('authManualBox').classList.remove('hidden');
+            return;
+          }
+          applyUserContext(res.user);
+        } catch (err) {
+          alert('Gagal memuat sesi: ' + err.message);
+        }
+      }
+
+      function handleManualAuthSubmit(e) {
+        e.preventDefault();
+        const email = document.getElementById('authEmailInput').value.trim();
+        if (!email) return;
+        document.getElementById('authManualBox').classList.add('hidden');
+        document.getElementById('authBootLoader').classList.remove('hidden');
+        bootApp(email);
+      }
+
+      async function applyUserContext(user) {
+        CURRENT_USER = user;
+        document.getElementById('authGateOverlay').classList.add('hidden');
+        document.getElementById('headerUserName').textContent = user.nama || user.email;
+        document.getElementById('headerUserRole').textContent =
+          user.role === 'user' ? 'Requestor / Atasan' : `${user.role.toUpperCase()} • ${user.jabatan || ''}`;
+        document.getElementById('headerUserEmail').textContent = user.email;
+        document.getElementById('headerUserInitials').textContent = (user.nama || user.email).slice(0, 2).toUpperCase();
+
+        // Prefill requestor email
+        const reqEmailInput = document.getElementById('reqEmail');
+        if (reqEmailInput && !reqEmailInput.value) reqEmailInput.value = user.email;
+
+        // Show admin menus if admin
+        document.getElementById('adminNavSection').classList.toggle('hidden', user.role !== 'admin');
+
+        // Handle direct token approval link from email
+        if (INITIAL_PARAMS && INITIAL_PARAMS.page === 'approval' && INITIAL_PARAMS.id && INITIAL_PARAMS.token) {
+          try {
+            const tokRes = await callGas('getFpdByToken', INITIAL_PARAMS.id, INITIAL_PARAMS.token);
+            ACTIVE_TOKEN_APPROVAL = INITIAL_PARAMS.token;
+            openDetailModal(tokRes.item, true);
+          } catch (err) {
+            alert(err.message);
+          }
+        }
+
+        if (isGasEnv()) {
+          loadRequestsList();
+        }
+      }
+
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const icon = document.getElementById('toggle-icon');
+        if (sidebar.classList.contains('sidebar-expanded')) {
+          sidebar.classList.remove('sidebar-expanded');
+          sidebar.classList.add('sidebar-collapsed');
+          icon.textContent = 'menu';
+        } else {
+          sidebar.classList.remove('sidebar-collapsed');
+          sidebar.classList.add('sidebar-expanded');
+          icon.textContent = 'menu_open';
+        }
+      }
+
+      function toggleMobileSidebar(open) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('mobileBackdrop');
+        sidebar.classList.toggle('mobile-open', open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+
+      function toggleDarkMode() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('darkModeIcon').textContent = isDark ? 'light_mode' : 'dark_mode';
+        document.getElementById('darkModeLabel').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      }
+
+      function switchTab(tab) {
+        const map = {
+          form: { view: 'view-form', nav: 'nav-submit-fpd', title: 'Pengajuan Form Permintaan Data (FPD)', bc: 'Form Permintaan Data' },
+          riwayat: { view: 'view-riwayat', nav: 'nav-riwayat', title: 'Daftar Pengajuan FPD', bc: 'Daftar Pengajuan' },
+          users: { view: 'view-users', nav: 'nav-users', title: 'Manajemen Pengguna & Role', bc: 'Manajemen Role' },
+          audit: { view: 'view-audit', nav: 'nav-audit', title: 'Audit Trail Aktivitas', bc: 'Audit Trail' },
+        };
+        Object.keys(map).forEach((k) => {
+          const cfg = map[k];
+          document.getElementById(cfg.view).classList.toggle('hidden', k !== tab);
+          const navBtn = document.getElementById(cfg.nav);
+          if (navBtn) {
+            navBtn.classList.toggle('nav-item-active', k === tab);
+            navBtn.classList.toggle('text-slate-600', k !== tab);
+          }
+        });
+        document.getElementById('page-title').textContent = map[tab].title;
+        document.getElementById('breadcrumb-active').textContent = map[tab].bc;
+        toggleMobileSidebar(false);
+
+        if (tab === 'riwayat' && isGasEnv()) loadRequestsList();
+        if (tab === 'users' && isGasEnv()) loadUsersRoles();
+        if (tab === 'audit' && isGasEnv()) loadAuditTrail();
+      }
+
+      function toggleRecurringFields() {
+        const val = document.querySelector('input[name="isBerulang"]:checked')?.value;
+        document.getElementById('recurringPanel').classList.toggle('hidden', val !== 'Berulang');
+      }
+
+      function openClassificationModal() {
+        document.getElementById('classificationModal').classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      async function handleFpdSubmit(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('formErrBox');
+        errBox.classList.add('hidden');
+
+        const pengguna = Array.from(document.querySelectorAll('input[name="penggunaData"]:checked')).map((el) => el.value);
+        const media = Array.from(document.querySelectorAll('input[name="mediaPengiriman"]:checked')).map((el) => el.value);
+        const jenisData = Array.from(document.querySelectorAll('input[name="jenisData"]:checked')).map((el) => el.value);
+
+        if (!pengguna.length || !media.length || !jenisData.length) {
+          errBox.textContent = 'Pilih minimal 1 opsi untuk Pengguna Data, Media Pengiriman, dan Jenis Data.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const payload = {
+          req_nama: document.getElementById('reqNama').value.trim(),
+          req_nik: document.getElementById('reqNik').value.trim(),
+          req_divisi: document.getElementById('reqDivisi').value.trim(),
+          req_email: document.getElementById('reqEmail').value.trim(),
+          req_hp: document.getElementById('reqHp').value.trim(),
+          atasan_nama: document.getElementById('atasanNama').value.trim(),
+          atasan_nik: document.getElementById('atasanNik').value.trim(),
+          atasan_divisi: document.getElementById('atasanDivisi').value.trim(),
+          atasan_email: document.getElementById('atasanEmail').value.trim(),
+          tujuan: document.getElementById('tujuanPermintaan').value.trim(),
+          is_berulang: document.querySelector('input[name="isBerulang"]:checked')?.value || 'Tidak Berulang',
+          frekuensi_detail: document.querySelector('input[name="frekuensiDetail"]:checked')?.value || '',
+          tgl_mulai: document.getElementById('tglMulai').value,
+          tgl_berakhir: document.getElementById('tglBerakhir').value,
+          hari_pengiriman: document.getElementById('hariPengiriman').value.trim(),
+          waktu_pengiriman: document.getElementById('waktuPengiriman').value,
+          pengguna_data: pengguna.join(', '),
+          periode_penggunaan: document.getElementById('periodePenggunaan').value.trim(),
+          media_pengiriman: media.join(', '),
+          list_penerima: document.getElementById('listPenerima').value.trim(),
+          jenis_data: jenisData.join(', '),
+          kriteria_populasi: document.getElementById('kriteriaPopulasi').value.trim(),
+          detail_kolom: document.getElementById('detailKolom').value.trim(),
+        };
+
+        const btn = document.getElementById('btnSubmitFpd');
+        btn.disabled = true;
+        try {
+          const res = await callGas('submitFpdRequest', payload);
+          alert('Pengajuan FPD berhasil dibuat dengan No. Form: ' + res.noForm + '. Email approval telah dikirim ke Atasan.');
+          document.getElementById('fpdForm').reset();
+          document.getElementById('reqEmail').value = CURRENT_USER.email;
+          toggleRecurringFields();
+          switchTab('riwayat');
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function statusChipClass(status) {
+        if (status === 'Selesai' || status === 'Siap Ditarik Data') return 'm3-chip-active';
+        if (status.includes('Ditolak')) return 'm3-chip-inactive';
+        if (status.includes('Custodian')) return 'm3-chip-info';
+        return 'm3-chip-pending';
+      }
+
+      async function loadRequestsList() {
+        if (!CURRENT_USER) return;
+        const loader = document.getElementById('riwayatLoader');
+        const empty = document.getElementById('riwayatEmpty');
+        const wrap = document.getElementById('riwayatTableWrap');
+        loader.classList.remove('hidden');
+        empty.classList.add('hidden');
+        wrap.classList.add('hidden');
+
+        try {
+          const res = await callGas('listFpdRequests', CURRENT_USER.email);
+          CACHED_ITEMS = res.items || [];
+          loader.classList.add('hidden');
+
+          const badge = document.getElementById('navBadgeCount');
+          badge.textContent = CACHED_ITEMS.length;
+          badge.classList.toggle('hidden', CACHED_ITEMS.length === 0);
+
+          if (CACHED_ITEMS.length === 0) {
+            empty.classList.remove('hidden');
+            return;
+          }
+          wrap.classList.remove('hidden');
+          document.getElementById('riwayatTableBody').innerHTML = CACHED_ITEMS.map(
+            (item, idx) => `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-3 font-bold text-brand-blue font-mono">${item.no_form}</td>
+              <td class="py-3 px-3">
+                <div class="font-semibold">${item.req_nama}</div>
+                <div class="text-[11px] text-slate-400">${item.req_divisi}</div>
+              </td>
+              <td class="py-3 px-3">
+                <div>${item.atasan_nama}</div>
+                <div class="text-[11px] text-slate-400">${item.atasan_status}</div>
+              </td>
+              <td class="py-3 px-3">${item.jenis_data}</td>
+              <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusChipClass(item.status)}">${item.status}</span></td>
+              <td class="py-3 px-3 text-right">
+                <button type="button" onclick="openDetailByIndex(${idx})" class="px-3 py-1.5 rounded-lg bg-brand-blue text-white font-semibold text-[11px] hover:bg-brand-blue-hover">
+                  Detail / Aksi
+                </button>
+              </td>
+            </tr>
+          `
+          ).join('');
+        } catch (err) {
+          loader.classList.add('hidden');
+          alert('Gagal memuat daftar: ' + err.message);
+        }
+      }
+
+      function openDetailByIndex(idx) {
+        openDetailModal(CACHED_ITEMS[idx], false);
+      }
+
+      function openDetailModal(item, fromTokenLink) {
+        document.getElementById('detailTitle').textContent = `${item.no_form} — ${item.req_nama}`;
+        document.getElementById('detailStatusText').textContent = `Status: ${item.status} • Divisi: ${item.req_divisi}`;
+
+        const approvalsHtml = (item.approvals || [])
+          .map(
+            (a) => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-800">${a.jabatan}</div>
+                <div class="text-[11px] text-slate-500">${a.komentar ? 'Komentar: ' + a.komentar : 'Belum ada komentar'}</div>
+                ${a.signature_stamp ? `<div class="text-[10px] text-emerald-700 font-mono mt-0.5">${a.signature_stamp}</div>` : ''}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold self-start ${
+                a.status === 'Approved' ? 'm3-chip-active' : a.status === 'Rejected' ? 'm3-chip-inactive' : 'm3-chip-pending'
+              }">${a.status}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        let actionPanel = '';
+
+        // 1. ATASAN APPROVAL PANEL
+        const isAtasanActor =
+          fromTokenLink ||
+          (CURRENT_USER && (CURRENT_USER.email === item.atasan_email.toLowerCase() || CURRENT_USER.role === 'admin'));
+        if (item.status === 'Menunggu Approval Atasan' && isAtasanActor) {
+          actionPanel += `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+              <div class="font-bold text-amber-900">Approval Atasan Requestor</div>
+              <textarea id="atasanNoteInput" rows="2" placeholder="Catatan / komentar persetujuan..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"></textarea>
+              <div class="flex gap-2 justify-end">
+                <button type="button" onclick="execAtasanAction('${item.no_form}', 'Rejected')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Reject</button>
+                <button type="button" onclick="execAtasanAction('${item.no_form}', 'Approved')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs">Approve &amp; Teruskan ke Custodian</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. DATA CUSTODIAN: FORWARD TO APPROVERS
+        if (
+          item.status === 'Menunggu Data Custodian' &&
+          CURRENT_USER &&
+          (CURRENT_USER.role === 'data-custodian' || CURRENT_USER.role === 'admin')
+        ) {
+          actionPanel += `
+            <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-3">
+              <div class="font-bold text-brand-blue">Review Data Custodian — Cek Ketersediaan &amp; Teruskan ke Approver</div>
+              <div class="flex gap-4">
+                <label class="inline-flex items-center gap-2 font-semibold"><input type="radio" name="custKetersediaan" value="Tersedia" checked /> Data Tersedia</label>
+                <label class="inline-flex items-center gap-2 font-semibold"><input type="radio" name="custKetersediaan" value="Tidak Tersedia" /> Tidak Tersedia</label>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-bold text-[11px] text-slate-600 uppercase">Pilih Pejabat Approver:</div>
+                <label class="flex items-center gap-2"><input type="checkbox" name="custApprovers" value="Enterprise Data Management & Data Governance Div. Head" checked /> Enterprise Data Management &amp; Data Governance Div. Head</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="custApprovers" value="Information Security Div. Head" checked /> Information Security Div. Head</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="custApprovers" value="Analytics & AI Innovation Div. Head" checked /> Analytics &amp; AI Innovation Div. Head</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="custApprovers" value="Data & Analytics Group Head" checked /> Data &amp; Analytics Group Head</label>
+              </div>
+              <textarea id="custNoteInput" rows="2" placeholder="Catatan Data Custodian..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"></textarea>
+              <div class="flex justify-end">
+                <button type="button" onclick="execCustodianForward('${item.no_form}')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs">Simpan &amp; Teruskan ke Approver</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. PEJABAT APPROVER PANEL
+        if (
+          item.status === 'Menunggu Approval Pejabat' &&
+          CURRENT_USER &&
+          (CURRENT_USER.role === 'approver' || CURRENT_USER.role === 'admin')
+        ) {
+          const myPending = (item.approvals || []).find(
+            (a) =>
+              a.status === 'Pending' &&
+              (CURRENT_USER.role === 'admin' || a.jabatan === CURRENT_USER.jabatan || a.approver_email.toLowerCase() === CURRENT_USER.email)
+          );
+          if (myPending) {
+            actionPanel += `
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+                <div class="font-bold text-amber-900">Tanda Tangan &amp; Komentar Pejabat (${myPending.jabatan})</div>
+                <textarea id="pejabatNoteInput" rows="2" placeholder="Komentar persetujuan pejabat..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"></textarea>
+                <div class="flex gap-2 justify-end">
+                  <button type="button" onclick="execPejabatAction('${myPending.approval_id}', 'Rejected')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Reject</button>
+                  <button type="button" onclick="execPejabatAction('${myPending.approval_id}', 'Approved')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs">Approve &amp; Tandatangani</button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        // 4. DATA CUSTODIAN: UPLOAD XLSX & SHARING ACCESS
+        if (
+          item.status === 'Siap Ditarik Data' &&
+          CURRENT_USER &&
+          (CURRENT_USER.role === 'data-custodian' || CURRENT_USER.role === 'admin')
+        ) {
+          const defaultEmails = [item.req_email, item.list_penerima].filter(Boolean).join(', ');
+          actionPanel += `
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+              <div class="font-bold text-emerald-900">Upload Hasil Penarikan (.xlsx) &amp; Beri Sharing Access</div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">File Hasil Data (.xlsx) *</label>
+                <input type="file" id="custXlsxFile" accept=".xlsx,.xls,.csv" class="w-full text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Email Penerima Sharing Access (Viewer) *</label>
+                <input type="text" id="custShareEmails" value="${defaultEmails}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
+              </div>
+              <div class="flex justify-end">
+                <button type="button" id="btnUploadShare" onclick="execCustodianUploadShare('${item.no_form}')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs">Upload &amp; Kirim Sharing Access</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const driveInfo = item.drive_folder_url
+          ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+               <div><div class="font-bold text-emerald-800">Folder Hasil Data (Sharing Access)</div><div class="text-[11px] text-emerald-700">Dibagikan ke: ${item.shared_to_emails}</div></div>
+               <a href="${item.drive_folder_url}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-[11px]">Buka Drive</a>
+             </div>`
+          : '';
+
+        document.getElementById('detailBody').innerHTML = `
+          ${actionPanel}
+          ${driveInfo}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">REQUESTOR</span><b>${item.req_nama}</b> (${item.req_nik}) • ${item.req_email}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">ATASAN REQUESTOR</span><b>${item.atasan_nama}</b> (${item.atasan_status}) • ${item.atasan_email}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">TUJUAN PERMINTAAN</span>${item.tujuan}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">JENIS DATA &amp; PENGGUNA</span>${item.jenis_data} • ${item.pengguna_data}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">FREKUENSI &amp; MEDIA</span>${item.is_berulang} ${item.frekuensi_detail ? '(' + item.frekuensi_detail + ')' : ''} • ${item.media_pengiriman}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">KRITERIA POPULASI</span>${item.kriteria_populasi}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">DETAIL KOLOM</span>${item.detail_kolom}</div>
+          </div>
+          ${approvalsHtml ? `<div class="space-y-2"><div class="font-bold text-brand-blue">Status Persetujuan Pejabat</div>${approvalsHtml}</div>` : ''}
+        `;
+        document.getElementById('detailModal').classList.remove('hidden');
+      }
+
+      async function execAtasanAction(noForm, decision) {
+        try {
+          const note = document.getElementById('atasanNoteInput').value.trim();
+          await callGas('submitAtasanApproval', {
+            no_form: noForm,
+            decision: decision,
+            note: note,
+            token: ACTIVE_TOKEN_APPROVAL || '',
+            actor_email: CURRENT_USER ? CURRENT_USER.email : '',
+          });
+          ACTIVE_TOKEN_APPROVAL = null;
+          closeModal('detailModal');
+          alert('Keputusan Atasan (' + decision + ') berhasil disimpan.');
+          loadRequestsList();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function execCustodianForward(noForm) {
+        try {
+          const ketersediaan = document.querySelector('input[name="custKetersediaan"]:checked')?.value || 'Tersedia';
+          const approvers = Array.from(document.querySelectorAll('input[name="custApprovers"]:checked')).map((el) => el.value);
+          const note = document.getElementById('custNoteInput').value.trim();
+          await callGas('custodianForwardToApprovers', {
+            no_form: noForm,
+            ketersediaan: ketersediaan,
+            approver_titles: approvers,
+            note: note,
+            actor_email: CURRENT_USER.email,
+          });
+          closeModal('detailModal');
+          alert('Berhasil diproses dan diteruskan.');
+          loadRequestsList();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function execPejabatAction(approvalId, decision) {
+        try {
+          const komentar = document.getElementById('pejabatNoteInput').value.trim();
+          await callGas('submitPejabatApproval', {
+            approval_id: approvalId,
+            decision: decision,
+            komentar: komentar,
+            actor_email: CURRENT_USER.email,
+          });
+          closeModal('detailModal');
+          alert('Tanda tangan & keputusan (' + decision + ') berhasil disimpan.');
+          loadRequestsList();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function execCustodianUploadShare(noForm) {
+        const fileInput = document.getElementById('custXlsxFile');
+        const shareEmails = document.getElementById('custShareEmails').value.trim();
+        if (!fileInput.files || !fileInput.files[0]) {
+          alert('Pilih file .xlsx terlebih dahulu.');
+          return;
+        }
+        const btn = document.getElementById('btnUploadShare');
+        btn.disabled = true;
+        btn.textContent = 'Mengunggah...';
+        try {
+          const file = fileInput.files[0];
+          const base64Data = await readFileAsBase64(file);
+          const res = await callGas('custodianUploadAndShare', {
+            no_form: noForm,
+            fileName: file.name,
+            mimeType: file.type,
+            base64Data: base64Data,
+            share_emails: shareEmails,
+            actor_email: CURRENT_USER.email,
+          });
+          closeModal('detailModal');
+          alert('File berhasil diunggah & Sharing Access diberikan ke: ' + res.sharedTo.join(', '));
+          loadRequestsList();
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function toggleJabatanSelect() {
+        const role = document.getElementById('uRole').value;
+        document.getElementById('uJabatanSelect').classList.toggle('hidden', role !== 'approver');
+        document.getElementById('uJabatanText').classList.toggle('hidden', role === 'approver');
+      }
+
+      async function loadUsersRoles() {
+        try {
+          const res = await callGas('listUsersRoles', CURRENT_USER.email);
+          document.getElementById('usersTableBody').innerHTML = (res.users || [])
+            .map(
+              (u) => `
+              <tr>
+                <td class="py-2.5 px-3 font-medium">${u.email}</td>
+                <td class="py-2.5 px-3">${u.nama}</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold m3-chip-info">${u.role}</span></td>
+                <td class="py-2.5 px-3 text-slate-600">${u.jabatan}</td>
+                <td class="py-2.5 px-3">${u.active}</td>
+              </tr>
+            `
+            )
+            .join('');
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function handleSaveUser(e) {
+        e.preventDefault();
+        const role = document.getElementById('uRole').value;
+        const jabatan = role === 'approver' ? document.getElementById('uJabatanSelect').value : document.getElementById('uJabatanText').value.trim();
+        try {
+          await callGas('saveUserRole', {
+            actor_email: CURRENT_USER.email,
+            email: document.getElementById('uEmail').value.trim(),
+            nama: document.getElementById('uNama').value.trim(),
+            role: role,
+            jabatan: jabatan,
+            active: true,
+          });
+          e.target.reset();
+          toggleJabatanSelect();
+          loadUsersRoles();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function loadAuditTrail() {
+        try {
+          const res = await callGas('listAuditTrail', CURRENT_USER.email);
+          document.getElementById('auditTableBody').innerHTML = (res.logs || [])
+            .map(
+              (l) => `
+              <tr>
+                <td class="py-2 px-3 font-mono text-[11px] text-slate-500">${l.timestamp}</td>
+                <td class="py-2 px-3">${l.actor_email} (${l.actor_role})</td>
+                <td class="py-2 px-3 font-bold text-brand-blue">${l.action}</td>
+                <td class="py-2 px-3 font-mono">${l.no_form}</td>
+                <td class="py-2 px-3 text-slate-600">${l.detail}</td>
+              </tr>
+            `
+            )
+            .join('');
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      bootApp();
+    </script>
+  </body>
+</html>
