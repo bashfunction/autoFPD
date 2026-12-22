@@ -173,6 +173,33 @@ function sendEmailSafe_(to, subject, htmlBody) {
   }
 }
 
+function getOrCreateFpdFolder_(itemOrNoForm, reqNama) {
+  const noForm = typeof itemOrNoForm === 'string' ? itemOrNoForm : itemOrNoForm.no_form;
+  const existingId = typeof itemOrNoForm === 'object' ? itemOrNoForm.drive_folder_id : '';
+  if (existingId) {
+    try {
+      return DriveApp.getFolderById(existingId);
+    } catch (e) {}
+  }
+  const root = getOrCreateRootFolder_();
+  const folderName = noForm + ' - ' + (reqNama || 'FPD');
+  const iter = root.getFoldersByName(folderName);
+  if (iter.hasNext()) return iter.next();
+  return root.createFolder(folderName);
+}
+
+function saveSignaturePng_(fpdFolder, fileName, dataUrlOrBase64) {
+  if (!dataUrlOrBase64) return '';
+  const b64 = String(dataUrlOrBase64).indexOf('base64,') >= 0
+    ? String(dataUrlOrBase64).split('base64,')[1]
+    : String(dataUrlOrBase64);
+  if (!b64) return '';
+  const bytes = Utilities.base64Decode(b64);
+  const blob = Utilities.newBlob(bytes, 'image/png', fileName);
+  const file = fpdFolder.createFile(blob);
+  return file.getUrl();
+}
+
 function submitFpdRequest(payload) {
   const reqNama = String(payload.req_nama || '').trim();
   const reqNik = String(payload.req_nik || '').trim();
@@ -208,15 +235,32 @@ function submitFpdRequest(payload) {
   const now = nowIso_();
   const sheet = getSheet_(SHEET_NAMES.REQUESTS);
 
-  // Ensure column 38 header exists
+  // Ensure columns 38-40 headers exist
   if (sheet.getMaxColumns() < 38 || String(sheet.getRange(1, 38).getValue()).trim() === '') {
     sheet.getRange(1, 38).setValue('lampiran_urls');
   }
+  if (sheet.getMaxColumns() < 39 || String(sheet.getRange(1, 39).getValue()).trim() === '') {
+    sheet.getRange(1, 39).setValue('req_ttd_url');
+  }
+  if (sheet.getMaxColumns() < 40 || String(sheet.getRange(1, 40).getValue()).trim() === '') {
+    sheet.getRange(1, 40).setValue('atasan_ttd_url');
+  }
 
   let lampiranLinks = [];
-  if (Array.isArray(payload.lampiran) && payload.lampiran.length > 0) {
-    const root = getOrCreateRootFolder_();
-    const fpdFolder = root.createFolder(noForm + ' - ' + reqNama);
+  let reqTtdUrl = '';
+  let fpdFolder = null;
+
+  if ((Array.isArray(payload.lampiran) && payload.lampiran.length > 0) || payload.req_ttd_base64) {
+    fpdFolder = getOrCreateFpdFolder_(noForm, reqNama);
+    payload._driveFolderId = fpdFolder.getId();
+    payload._driveFolderUrl = fpdFolder.getUrl();
+  }
+
+  if (payload.req_ttd_base64 && fpdFolder) {
+    reqTtdUrl = saveSignaturePng_(fpdFolder, 'ttd_requestor_' + noForm + '.png', payload.req_ttd_base64);
+  }
+
+  if (Array.isArray(payload.lampiran) && payload.lampiran.length > 0 && fpdFolder) {
     const attFolder = fpdFolder.createFolder('Lampiran');
     payload.lampiran.forEach((f) => {
       if (f && f.base64Data && f.fileName) {
@@ -226,9 +270,6 @@ function submitFpdRequest(payload) {
         lampiranLinks.push(saved.getName() + '|' + saved.getUrl());
       }
     });
-    // Save folder id/url early if created
-    payload._driveFolderId = fpdFolder.getId();
-    payload._driveFolderUrl = fpdFolder.getUrl();
   }
 
   sheet.appendRow([
@@ -270,6 +311,8 @@ function submitFpdRequest(payload) {
     '',
     '',
     lampiranLinks.join('\n'),
+    reqTtdUrl,
+    '',
   ]);
 
   logAudit_(reqEmail, 'user', 'SUBMIT_FPD', noForm, 'Pengajuan FPD dibuat, menunggu approval atasan: ' + atasanEmail);
@@ -345,6 +388,16 @@ function submitAtasanApproval(payload) {
   sheet.getRange(rIdx, 14).setValue(decision);
   sheet.getRange(rIdx, 15).setValue(payload.note || '');
   sheet.getRange(rIdx, 16).setValue(nowIso_());
+
+  if (payload.ttd_base64) {
+    const fpdFolder = getOrCreateFpdFolder_(item, item.req_nama);
+    if (!item.drive_folder_id) {
+      sheet.getRange(rIdx, 34).setValue(fpdFolder.getId());
+      sheet.getRange(rIdx, 35).setValue(fpdFolder.getUrl());
+    }
+    const ttdUrl = saveSignaturePng_(fpdFolder, 'ttd_atasan_' + item.no_form + '.png', payload.ttd_base64);
+    sheet.getRange(rIdx, 40).setValue(ttdUrl);
+  }
 
   logAudit_(actorEmail || item.atasan_email, 'atasan', 'ATASAN_' + decision.toUpperCase(), item.no_form, payload.note || '');
 
@@ -501,7 +554,22 @@ function submitPejabatApproval(payload) {
 
   const decision = payload.decision === 'Approved' ? 'Approved' : 'Rejected';
   const ts = nowIso_();
-  const stamp = 'Signed by ' + user.nama + ' (' + user.email + ') on ' + ts;
+  let stamp = 'Signed by ' + user.nama + ' (' + user.email + ') on ' + ts;
+
+  const reqSheet = getSheet_(SHEET_NAMES.REQUESTS);
+  const reqRows = sheetToObjects_(SHEET_NAMES.REQUESTS);
+  const reqItem = reqRows.find((r) => r.no_form === target.no_form);
+
+  if (payload.ttd_base64 && reqItem) {
+    const fpdFolder = getOrCreateFpdFolder_(reqItem, reqItem.req_nama);
+    if (!reqItem.drive_folder_id) {
+      reqSheet.getRange(reqItem._rowIndex, 34).setValue(fpdFolder.getId());
+      reqSheet.getRange(reqItem._rowIndex, 35).setValue(fpdFolder.getUrl());
+    }
+    const safeRole = String(target.jabatan || 'pejabat').replace(/[^A-Za-z0-9]+/g, '_');
+    const ttdUrl = saveSignaturePng_(fpdFolder, 'ttd_' + safeRole + '_' + target.no_form + '.png', payload.ttd_base64);
+    if (ttdUrl) stamp = stamp + ' | ' + ttdUrl;
+  }
 
   appSheet.getRange(target._rowIndex, 4).setValue(user.email);
   appSheet.getRange(target._rowIndex, 5).setValue(user.nama);
@@ -519,9 +587,6 @@ function submitPejabatApproval(payload) {
   if (hasRejected) overallStatus = 'Ditolak Pejabat';
   else if (allApproved) overallStatus = 'Siap Ditarik Data';
 
-  const reqSheet = getSheet_(SHEET_NAMES.REQUESTS);
-  const reqRows = sheetToObjects_(SHEET_NAMES.REQUESTS);
-  const reqItem = reqRows.find((r) => r.no_form === target.no_form);
   if (reqItem && (hasRejected || allApproved)) {
     reqSheet.getRange(reqItem._rowIndex, 3).setValue(overallStatus);
     if (allApproved) {

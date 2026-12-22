@@ -818,10 +818,13 @@
                 <span>Saya menyetujui Disclaimer di atas dan menyatakan seluruh data pengajuan sudah benar.</span>
               </label>
 
+              <!-- TANDA TANGAN REQUESTOR -->
+              <div id="reqSigContainer" class="pt-2"></div>
+
               <div id="formErrBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
 
               <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-slate-100">
-                <button type="reset" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100">
+                <button type="reset" onclick="resetReqSignature()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100">
                   Reset Form
                 </button>
                 <button type="submit" id="btnSubmitFpd" class="btn-primary-brand px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
@@ -1083,8 +1086,126 @@
         });
       }
 
+      const SIG_PADS = {};
+
+      function renderSignaturePadHtml(prefix, labelText = 'Tanda Tangan *') {
+        return `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">${labelText}</label>
+              <div class="flex items-center gap-2">
+                <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold hover:bg-slate-50 cursor-pointer">
+                  <span class="material-symbols-outlined text-sm">upload</span> Upload Gambar
+                  <input type="file" accept="image/png,image/jpeg,image/webp" onchange="loadSignatureImage('${prefix}', this)" class="hidden" />
+                </label>
+                <button type="button" onclick="clearSignaturePad('${prefix}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-red-600 text-[11px] font-semibold hover:bg-red-50">
+                  <span class="material-symbols-outlined text-sm">ink_eraser</span> Hapus
+                </button>
+              </div>
+            </div>
+            <div class="rounded-xl border-2 border-dashed border-slate-300 bg-white overflow-hidden">
+              <canvas id="${prefix}Canvas" width="460" height="150" class="w-full h-36 touch-none cursor-crosshair block bg-white"></canvas>
+            </div>
+          </div>
+        `;
+      }
+
+      function initSignaturePad(prefix) {
+        const canvas = document.getElementById(prefix + 'Canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#002657';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const state = { canvas, ctx, drawing: false, hasSignature: false };
+        SIG_PADS[prefix] = state;
+
+        const getPos = (evt) => {
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+        };
+
+        const start = (evt) => {
+          evt.preventDefault();
+          state.drawing = true;
+          const p = getPos(evt);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        };
+        const move = (evt) => {
+          if (!state.drawing) return;
+          evt.preventDefault();
+          const p = getPos(evt);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          state.hasSignature = true;
+        };
+        const end = () => {
+          state.drawing = false;
+        };
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end);
+      }
+
+      function clearSignaturePad(prefix) {
+        const state = SIG_PADS[prefix];
+        if (!state) return;
+        state.ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
+        state.hasSignature = false;
+      }
+
+      function loadSignatureImage(prefix, input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const state = SIG_PADS[prefix];
+        if (!state) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            state.ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
+            const ratio = Math.min((state.canvas.width - 16) / img.width, (state.canvas.height - 16) / img.height);
+            const w = img.width * ratio;
+            const h = img.height * ratio;
+            const x = (state.canvas.width - w) / 2;
+            const y = (state.canvas.height - h) / 2;
+            state.ctx.drawImage(img, x, y, w, h);
+            state.hasSignature = true;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        input.value = '';
+      }
+
+      function getSignatureBase64(prefix) {
+        const state = SIG_PADS[prefix];
+        if (!state || !state.hasSignature) return '';
+        return state.canvas.toDataURL('image/png');
+      }
+
+      function resetReqSignature() {
+        clearSignaturePad('sigReq');
+      }
+
       async function bootApp(manualEmail = '') {
         initBulananCheckboxes();
+        const reqSigEl = document.getElementById('reqSigContainer');
+        if (reqSigEl && !reqSigEl.innerHTML.trim()) {
+          reqSigEl.innerHTML = renderSignaturePadHtml('sigReq', 'Tanda Tangan Requestor *');
+          initSignaturePad('sigReq');
+        }
         if (!isGasEnv()) {
           // Local file preview fallback
           populateUnitDropdowns([
@@ -1373,6 +1494,9 @@
           .map((el) => el.value.trim().toLowerCase())
           .filter(Boolean);
 
+        const reqTtdBase64 = getSignatureBase64('sigReq');
+        if (!reqTtdBase64) return showErr('Tanda Tangan Requestor wajib diisi (gambar di kanvas atau upload gambar).');
+
         const lampiranPayload = [];
         for (const f of SELECTED_LAMPIRAN) {
           const b64 = await readFileAsBase64(f);
@@ -1404,6 +1528,7 @@
           kriteria_populasi: document.getElementById('kriteriaPopulasi').value.trim(),
           detail_kolom: document.getElementById('detailKolom').value.trim(),
           lampiran: lampiranPayload,
+          req_ttd_base64: reqTtdBase64,
         };
 
         const btn = document.getElementById('btnSubmitFpd');
@@ -1415,6 +1540,7 @@
           document.getElementById('recipientRowsWrap').innerHTML = '';
           SELECTED_LAMPIRAN = [];
           renderLampiranList();
+          clearSignaturePad('sigReq');
           document.getElementById('reqEmail').value = CURRENT_USER.email;
           toggleRecurringFields();
           switchTab('riwayat');
@@ -1519,6 +1645,7 @@
             <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
               <div class="font-bold text-amber-900">Approval Atasan Requestor</div>
               <textarea id="atasanNoteInput" rows="2" placeholder="Catatan / komentar persetujuan..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"></textarea>
+              ${renderSignaturePadHtml('sigAtasan', 'Tanda Tangan Atasan *')}
               <div class="flex gap-2 justify-end">
                 <button type="button" onclick="execAtasanAction('${item.no_form}', 'Rejected')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Reject</button>
                 <button type="button" onclick="execAtasanAction('${item.no_form}', 'Approved')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs">Approve &amp; Teruskan ke Custodian</button>
@@ -1571,6 +1698,7 @@
               <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
                 <div class="font-bold text-amber-900">Tanda Tangan &amp; Komentar Pejabat (${myPending.jabatan})</div>
                 <textarea id="pejabatNoteInput" rows="2" placeholder="Komentar persetujuan pejabat..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"></textarea>
+                ${renderSignaturePadHtml('sigPejabat', 'Tanda Tangan Pejabat *')}
                 <div class="flex gap-2 justify-end">
                   <button type="button" onclick="execPejabatAction('${myPending.approval_id}', 'Rejected')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Reject</button>
                   <button type="button" onclick="execPejabatAction('${myPending.approval_id}', 'Approved')" class="btn-primary-brand px-4 py-2 rounded-xl font-bold text-xs">Approve &amp; Tandatangani</button>
@@ -1649,15 +1777,23 @@
           ${approvalsHtml ? `<div class="space-y-2"><div class="font-bold text-brand-blue">Status Persetujuan Pejabat</div>${approvalsHtml}</div>` : ''}
         `;
         document.getElementById('detailModal').classList.remove('hidden');
+        if (document.getElementById('sigAtasanCanvas')) initSignaturePad('sigAtasan');
+        if (document.getElementById('sigPejabatCanvas')) initSignaturePad('sigPejabat');
       }
 
       async function execAtasanAction(noForm, decision) {
         try {
           const note = document.getElementById('atasanNoteInput').value.trim();
+          const ttdBase64 = getSignatureBase64('sigAtasan');
+          if (decision === 'Approved' && !ttdBase64) {
+            alert('Mohon bubuhkan tanda tangan terlebih dahulu (kanvas atau upload gambar).');
+            return;
+          }
           await callGas('submitAtasanApproval', {
             no_form: noForm,
             decision: decision,
             note: note,
+            ttd_base64: ttdBase64,
             token: ACTIVE_TOKEN_APPROVAL || '',
             actor_email: CURRENT_USER ? CURRENT_USER.email : '',
           });
@@ -1693,10 +1829,16 @@
       async function execPejabatAction(approvalId, decision) {
         try {
           const komentar = document.getElementById('pejabatNoteInput').value.trim();
+          const ttdBase64 = getSignatureBase64('sigPejabat');
+          if (decision === 'Approved' && !ttdBase64) {
+            alert('Mohon bubuhkan tanda tangan terlebih dahulu (kanvas atau upload gambar).');
+            return;
+          }
           await callGas('submitPejabatApproval', {
             approval_id: approvalId,
             decision: decision,
             komentar: komentar,
+            ttd_base64: ttdBase64,
             actor_email: CURRENT_USER.email,
           });
           closeModal('detailModal');
