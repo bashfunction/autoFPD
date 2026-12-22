@@ -483,38 +483,27 @@
       <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-slate-50">
         <!-- VIEW 1: FORM SUBMIT FPD -->
         <section id="view-form" class="space-y-6 max-w-5xl mx-auto pb-12">
-          <div class="m3-card p-4 md:p-5 border-l-4 border-l-brand-blue flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-xl">assignment_add</span>
-              </div>
-              <div>
-                <h2 class="text-sm font-bold text-brand-blue">Pengajuan Form Permintaan Data (FPD)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Setelah disubmit, sistem otomatis mengirim link approval ke email Atasan Requestor sebelum diteruskan ke Data Custodian.
-                </p>
-              </div>
-            </div>
-          </div>
-
           <form id="fpdForm" onsubmit="handleFpdSubmit(event)" class="space-y-6">
             <!-- SECTION 1: IDENTITAS REQUESTOR -->
             <div class="m3-card p-5 md:p-6 space-y-4">
               <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
                 <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">1</span>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-blue">Identitas Requestor</h3>
-                  <p class="text-[11px] text-slate-400">Minimal level staff sesuai ketentuan FPD</p>
-                </div>
+                <h3 class="text-sm font-bold text-brand-blue">Identitas Requestor</h3>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label for="reqNama" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap * <span class="text-[10px] font-normal text-slate-400 normal-case">(huruf saja)</span></label>
+                  <label for="reqNama" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Nama Lengkap *
+                    <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Hanya boleh berisi huruf dan spasi">help</span>
+                  </label>
                   <input type="text" id="reqNama" required pattern="[A-Za-z\s]+" title="Nama lengkap hanya boleh berisi huruf dan spasi" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')" placeholder="Contoh: Ahmad Fauzi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
                 </div>
                 <div>
-                  <label for="reqNik" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">NIK * <span class="text-[10px] font-normal text-slate-400 normal-case">(6 angka)</span></label>
+                  <label for="reqNik" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    NIK *
+                    <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Wajib tepat 6 digit angka">help</span>
+                  </label>
                   <input type="text" id="reqNik" required maxlength="6" minlength="6" inputmode="numeric" pattern="\d{6}" title="NIK harus tepat 6 angka" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" placeholder="Contoh: 240101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 font-mono" />
                 </div>
                 <div>
@@ -525,11 +514,17 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="reqEmail" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email Requestor * <span class="text-[10px] font-normal text-slate-400 normal-case">(@gmail.com)</span></label>
+                    <label for="reqEmail" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Email Requestor *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Harus menggunakan email @gmail.com">help</span>
+                    </label>
                     <input type="email" id="reqEmail" required pattern="^[a-zA-Z0-9._%+\-]+@gmail\.com$" title="Email harus berakhiran @gmail.com" placeholder="nama@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
                   </div>
                   <div>
-                    <label for="reqHp" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">No. HP / WhatsApp *</label>
+                    <label for="reqHp" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      No. HP / WhatsApp *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Isi nomor setelah +62 (tanpa angka 0 di depan)">help</span>
+                    </label>
                     <div class="flex items-stretch rounded-xl border border-slate-200 overflow-hidden focus-within:ring-2 focus-within:ring-brand-blue/20 focus-within:border-brand-blue">
                       <span class="px-3 flex items-center bg-slate-100 text-slate-700 text-xs font-bold border-r border-slate-200 select-none">+62</span>
                       <input type="tel" id="reqHp" required inputmode="numeric" minlength="8" maxlength="13" oninput="sanitizeHpInput(this)" placeholder="81234567890" class="w-full px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none font-mono" />
@@ -538,19 +533,25 @@
                 </div>
               </div>
 
-              <!-- ATASAN REQUESTOR (INPUT MANUAL) -->
+              <!-- ATASAN REQUESTOR -->
               <div class="pt-3 border-t border-slate-100">
                 <div class="text-xs font-bold text-brand-blue mb-3 flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-base">supervisor_account</span>
-                  Atasan / Pejabat Divisi Requestor (Diisi Manual — Menerima Email Approval)
+                  Atasan / Pejabat Divisi Requestor
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
-                    <label for="atasanNama" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Atasan * <span class="text-[10px] font-normal text-slate-400">(huruf)</span></label>
+                    <label for="atasanNama" class="block text-[11px] font-bold text-slate-700 mb-1">
+                      Nama Atasan *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Hanya boleh berisi huruf dan spasi">help</span>
+                    </label>
                     <input type="text" id="atasanNama" required pattern="[A-Za-z\s]+" title="Nama atasan hanya boleh berisi huruf dan spasi" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')" placeholder="Nama Pejabat Atasan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
                   </div>
                   <div>
-                    <label for="atasanNik" class="block text-[11px] font-bold text-slate-700 mb-1">NIK Atasan * <span class="text-[10px] font-normal text-slate-400">(6 angka)</span></label>
+                    <label for="atasanNik" class="block text-[11px] font-bold text-slate-700 mb-1">
+                      NIK Atasan *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Wajib tepat 6 digit angka">help</span>
+                    </label>
                     <input type="text" id="atasanNik" required maxlength="6" minlength="6" inputmode="numeric" pattern="\d{6}" title="NIK atasan harus tepat 6 angka" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" placeholder="123456" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium font-mono" />
                   </div>
                   <div>
@@ -560,7 +561,10 @@
                     </select>
                   </div>
                   <div>
-                    <label for="atasanEmail" class="block text-[11px] font-bold text-slate-700 mb-1">Email Gmail Atasan *</label>
+                    <label for="atasanEmail" class="block text-[11px] font-bold text-slate-700 mb-1">
+                      Email Gmail Atasan *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Harus menggunakan email @gmail.com">help</span>
+                    </label>
                     <input type="email" id="atasanEmail" required pattern="^[a-zA-Z0-9._%+\-]+@gmail\.com$" title="Email atasan harus berakhiran @gmail.com" placeholder="atasan@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
                   </div>
                 </div>
@@ -571,10 +575,7 @@
             <div class="m3-card p-5 md:p-6 space-y-5">
               <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
                 <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">2</span>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-blue">Tujuan &amp; Frekuensi Permintaan Data</h3>
-                  <p class="text-[11px] text-slate-400">Periode penggunaan data maksimum adalah 1 tahun</p>
-                </div>
+                <h3 class="text-sm font-bold text-brand-blue">Tujuan &amp; Frekuensi Permintaan Data</h3>
               </div>
 
               <div>
@@ -623,7 +624,10 @@
                       <input type="date" id="tglMulai" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
                     </div>
                     <div>
-                      <label for="tglBerakhir" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Berakhir * <span class="text-[10px] font-normal text-slate-400">(maks. 1 thn)</span></label>
+                      <label for="tglBerakhir" class="block text-[11px] font-bold text-slate-700 mb-1">
+                        Tgl. Berakhir *
+                        <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Maksimal 1 tahun dari Tgl. Mulai">help</span>
+                      </label>
                       <input type="date" id="tglBerakhir" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
                     </div>
                     <div>
@@ -632,15 +636,22 @@
                     </div>
                   </div>
 
-                  <!-- Harian: Info otomatis -->
-                  <div id="freqHarianInfo" class="hidden px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-base text-brand-blue">event_repeat</span>
-                    <span>Jadwal Pengiriman: <strong class="text-brand-blue">Setiap Hari</strong> (otomatis untuk frekuensi Harian)</span>
+                  <!-- Harian: Pilihan Setiap Hari / Senin - Jumat -->
+                  <div id="freqHarianInfo" class="hidden space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Jadwal Harian *</label>
+                    <div class="flex flex-wrap gap-3">
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="radio" name="hariHarian" value="Setiap Hari" checked /> <span>Setiap Hari</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="radio" name="hariHarian" value="Senin - Jumat" /> <span>Senin - Jumat</span>
+                      </label>
+                    </div>
                   </div>
 
                   <!-- Mingguan: Checkbox Senin - Minggu -->
                   <div id="freqMingguanWrap" class="hidden space-y-2">
-                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Hari Pengiriman (Pilih minimal 1 hari) *</label>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Hari Pengiriman *</label>
                     <div class="flex flex-wrap gap-2">
                       <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Senin" /> Senin</label>
                       <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Selasa" /> Selasa</label>
@@ -654,7 +665,10 @@
 
                   <!-- Bulanan: Multi-check Tanggal Pengiriman -->
                   <div id="freqBulananWrap" class="hidden space-y-2">
-                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Tanggal Pengiriman (Bisa pilih lebih dari 1) *</label>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                      Tanggal Pengiriman *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Bisa pilih lebih dari 1 tanggal">help</span>
+                    </label>
                     <div id="bulananCheckboxes" class="grid grid-cols-7 sm:grid-cols-11 gap-1.5"></div>
                   </div>
                 </div>
@@ -665,10 +679,7 @@
             <div class="m3-card p-5 md:p-6 space-y-5">
               <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
                 <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">3</span>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-blue">Pengguna, Periode &amp; Media Pengiriman</h3>
-                  <p class="text-[11px] text-slate-400">Menentukan aturan akses dan distribusi hasil penarikan data</p>
-                </div>
+                <h3 class="text-sm font-bold text-brand-blue">Pengguna, Periode &amp; Media Pengiriman</h3>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -690,7 +701,10 @@
 
                 <div class="space-y-4">
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Periode Penggunaan Data * <span class="text-[10px] font-normal text-slate-400 normal-case">(maks. 1 tahun)</span></label>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Periode Penggunaan Data *
+                      <span class="material-symbols-outlined text-[13px] text-slate-400 cursor-help align-middle ml-0.5" title="Maksimal periode penggunaan data adalah 1 tahun">help</span>
+                    </label>
                     <div class="grid grid-cols-2 gap-2.5">
                       <div>
                         <span class="block text-[10px] text-slate-400 mb-0.5">Mulai</span>
@@ -721,9 +735,7 @@
 
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                    List Email Penerima Sharing Access <span class="text-slate-400 font-normal normal-case">(opsional, klik + untuk tambah)</span>
-                  </label>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">List Email Penerima Sharing Access</label>
                   <button type="button" onclick="addRecipientRow()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-blue text-white text-[11px] font-bold hover:bg-brand-blue-hover">
                     <span class="material-symbols-outlined text-sm">add</span> Tambah Penerima
                   </button>
@@ -737,10 +749,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2.5">
                   <span class="w-7 h-7 rounded-lg bg-brand-blue text-brand-green text-xs font-extrabold flex items-center justify-center">4</span>
-                  <div>
-                    <h3 class="text-sm font-bold text-brand-blue">Klasifikasi &amp; Spesifikasi Data</h3>
-                    <p class="text-[11px] text-slate-400">Keamanan pengiriman menggunakan Google Drive Sharing Access</p>
-                  </div>
+                  <h3 class="text-sm font-bold text-brand-blue">Klasifikasi &amp; Spesifikasi Data</h3>
                 </div>
                 <button type="button" onclick="openClassificationModal()" class="text-xs font-bold text-brand-blue hover:underline flex items-center gap-1">
                   <span class="material-symbols-outlined text-sm">info</span> Lihat Daftar CDE &amp; Data Pribadi
@@ -782,8 +791,18 @@
               </div>
             </div>
 
-            <!-- SECTION 5: DISCLAIMER & SUBMIT -->
+            <!-- SECTION 5: LAMPIRAN & DISCLAIMER -->
             <div class="m3-card p-5 md:p-6 space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Lampiran</label>
+                  <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-blue text-white text-[11px] font-bold hover:bg-brand-blue-hover cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">attach_file</span> Tambah Lampiran
+                    <input type="file" id="lampiranFilePicker" multiple onchange="handleLampiranPick(this)" class="hidden" />
+                  </label>
+                </div>
+                <div id="lampiranListWrap" class="space-y-1.5"></div>
+              </div>
               <div class="p-4 rounded-xl bg-blue-50 border border-blue-100 text-xs text-slate-700 space-y-1.5">
                 <div class="font-bold text-brand-blue flex items-center gap-1.5">
                   <span class="material-symbols-outlined text-base">gavel</span>
@@ -1010,6 +1029,42 @@
       let CURRENT_USER = null;
       let CACHED_ITEMS = [];
       let ACTIVE_TOKEN_APPROVAL = null;
+      let SELECTED_LAMPIRAN = [];
+
+      function handleLampiranPick(input) {
+        const files = Array.from(input.files || []);
+        files.forEach((f) => {
+          if (!SELECTED_LAMPIRAN.some((x) => x.name === f.name && x.size === f.size)) {
+            SELECTED_LAMPIRAN.push(f);
+          }
+        });
+        input.value = '';
+        renderLampiranList();
+      }
+
+      function removeLampiranAt(idx) {
+        SELECTED_LAMPIRAN.splice(idx, 1);
+        renderLampiranList();
+      }
+
+      function renderLampiranList() {
+        const wrap = document.getElementById('lampiranListWrap');
+        if (!wrap) return;
+        wrap.innerHTML = SELECTED_LAMPIRAN.map(
+          (f, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-base text-brand-blue shrink-0">description</span>
+              <span class="truncate font-medium text-slate-700">${f.name}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">(${Math.round(f.size / 1024)} KB)</span>
+            </div>
+            <button type="button" onclick="removeLampiranAt(${idx})" class="text-red-600 hover:bg-red-50 p-1 rounded-lg">
+              <span class="material-symbols-outlined text-base block leading-none">close</span>
+            </button>
+          </div>
+        `
+        ).join('');
+      }
 
       function isGasEnv() {
         return typeof google !== 'undefined' && google.script && google.script.run;
@@ -1093,7 +1148,7 @@
           );
         }
         items.push(
-          `<label class="col-span-2 sm:col-span-3 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold cursor-pointer hover:border-brand-blue"><input type="checkbox" name="tglBulanan" value="Akhir Bulan" /> Akhir Bulan</label>`
+          `<label class="col-span-2 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold cursor-pointer hover:border-brand-blue"><input type="checkbox" name="tglBulanan" value="Akhir Bulan" /> Akhir Bulan</label>`
         );
         wrap.innerHTML = items.join('');
       }
@@ -1294,7 +1349,7 @@
           if (rDiff > 366) return showErr('Rentang pengiriman berulang maksimum adalah 1 tahun.');
 
           if (freqDetail === 'Harian') {
-            hariPengiriman = 'Setiap Hari';
+            hariPengiriman = document.querySelector('input[name="hariHarian"]:checked')?.value || 'Setiap Hari';
           } else if (freqDetail === 'Mingguan') {
             const days = Array.from(document.querySelectorAll('input[name="hariMingguan"]:checked')).map((el) => el.value);
             if (!days.length) return showErr('Pilih minimal 1 hari pengiriman untuk frekuensi Mingguan.');
@@ -1317,6 +1372,12 @@
         const recipientEmails = Array.from(document.querySelectorAll('input[name="recipientEmailItem"]'))
           .map((el) => el.value.trim().toLowerCase())
           .filter(Boolean);
+
+        const lampiranPayload = [];
+        for (const f of SELECTED_LAMPIRAN) {
+          const b64 = await readFileAsBase64(f);
+          lampiranPayload.push({ fileName: f.name, mimeType: f.type, base64Data: b64 });
+        }
 
         const payload = {
           req_nama: reqNama,
@@ -1342,6 +1403,7 @@
           jenis_data: jenisData.join(', '),
           kriteria_populasi: document.getElementById('kriteriaPopulasi').value.trim(),
           detail_kolom: document.getElementById('detailKolom').value.trim(),
+          lampiran: lampiranPayload,
         };
 
         const btn = document.getElementById('btnSubmitFpd');
@@ -1351,6 +1413,8 @@
           alert('Pengajuan FPD berhasil dibuat dengan No. Form: ' + res.noForm + '. Email approval telah dikirim ke Atasan.');
           document.getElementById('fpdForm').reset();
           document.getElementById('recipientRowsWrap').innerHTML = '';
+          SELECTED_LAMPIRAN = [];
+          renderLampiranList();
           document.getElementById('reqEmail').value = CURRENT_USER.email;
           toggleRecurringFields();
           switchTab('riwayat');
@@ -1548,17 +1612,39 @@
              </div>`
           : '';
 
+        const lampiranHtml = item.lampiran_urls
+          ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2 space-y-1">
+               <span class="text-[10px] font-bold text-slate-400 block">LAMPIRAN</span>
+               <div class="flex flex-wrap gap-2">
+                 ${item.lampiran_urls
+                   .split('\n')
+                   .filter(Boolean)
+                   .map((line) => {
+                     const parts = line.split('|');
+                     const name = parts[0] || 'File';
+                     const url = parts[1] || '#';
+                     return `<a href="${url}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-brand-blue font-semibold hover:underline"><span class="material-symbols-outlined text-sm">attach_file</span>${name}</a>`;
+                   })
+                   .join('')}
+               </div>
+             </div>`
+          : '';
+
+        const waNum = String(item.req_hp || '').replace(/\D/g, '');
+        const waLink = waNum ? `<a href="https://wa.me/${waNum}" target="_blank" class="text-emerald-700 font-semibold hover:underline ml-1">${item.req_hp}</a>` : '';
+
         document.getElementById('detailBody').innerHTML = `
           ${actionPanel}
           ${driveInfo}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">REQUESTOR</span><b>${item.req_nama}</b> (${item.req_nik}) • ${item.req_email}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">REQUESTOR</span><b>${item.req_nama}</b> (${item.req_nik}) • ${item.req_email}${waLink ? ' • ' + waLink : ''}</div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">ATASAN REQUESTOR</span><b>${item.atasan_nama}</b> (${item.atasan_status}) • ${item.atasan_email}</div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">TUJUAN PERMINTAAN</span>${item.tujuan}</div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">JENIS DATA &amp; PENGGUNA</span>${item.jenis_data} • ${item.pengguna_data}</div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">FREKUENSI &amp; MEDIA</span>${item.is_berulang} ${item.frekuensi_detail ? '(' + item.frekuensi_detail + ')' : ''} • ${item.media_pengiriman}</div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">KRITERIA POPULASI</span>${item.kriteria_populasi}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[10px] font-bold text-slate-400 block">FREKUENSI &amp; MEDIA</span>${item.is_berulang} ${item.frekuensi_detail ? '(' + item.frekuensi_detail + ' - ' + item.hari_pengiriman + ')' : ''} • ${item.media_pengiriman}</div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">DETAIL KOLOM</span>${item.detail_kolom}</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-[10px] font-bold text-slate-400 block">KRITERIA POPULASI</span>${item.kriteria_populasi}</div>
+            ${lampiranHtml}
           </div>
           ${approvalsHtml ? `<div class="space-y-2"><div class="font-bold text-brand-blue">Status Persetujuan Pejabat</div>${approvalsHtml}</div>` : ''}
         `;

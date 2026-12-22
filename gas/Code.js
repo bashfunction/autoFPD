@@ -208,6 +208,29 @@ function submitFpdRequest(payload) {
   const now = nowIso_();
   const sheet = getSheet_(SHEET_NAMES.REQUESTS);
 
+  // Ensure column 38 header exists
+  if (sheet.getMaxColumns() < 38 || String(sheet.getRange(1, 38).getValue()).trim() === '') {
+    sheet.getRange(1, 38).setValue('lampiran_urls');
+  }
+
+  let lampiranLinks = [];
+  if (Array.isArray(payload.lampiran) && payload.lampiran.length > 0) {
+    const root = getOrCreateRootFolder_();
+    const fpdFolder = root.createFolder(noForm + ' - ' + reqNama);
+    const attFolder = fpdFolder.createFolder('Lampiran');
+    payload.lampiran.forEach((f) => {
+      if (f && f.base64Data && f.fileName) {
+        const bytes = Utilities.base64Decode(f.base64Data);
+        const blob = Utilities.newBlob(bytes, f.mimeType || 'application/octet-stream', f.fileName);
+        const saved = attFolder.createFile(blob);
+        lampiranLinks.push(saved.getName() + '|' + saved.getUrl());
+      }
+    });
+    // Save folder id/url early if created
+    payload._driveFolderId = fpdFolder.getId();
+    payload._driveFolderUrl = fpdFolder.getUrl();
+  }
+
   sheet.appendRow([
     noForm,
     now,
@@ -242,10 +265,11 @@ function submitFpdRequest(payload) {
     '',
     '',
     '',
+    payload._driveFolderId || '',
+    payload._driveFolderUrl || '',
     '',
     '',
-    '',
-    '',
+    lampiranLinks.join('\n'),
   ]);
 
   logAudit_(reqEmail, 'user', 'SUBMIT_FPD', noForm, 'Pengajuan FPD dibuat, menunggu approval atasan: ' + atasanEmail);
