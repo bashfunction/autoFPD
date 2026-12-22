@@ -6,6 +6,7 @@ const SHEET_NAMES = {
   APPROVALS: 'FPD_Approvals',
   USERS: 'Users_Roles',
   AUDIT: 'Audit_Trail',
+  UNIT: 'Unit',
 };
 
 const APPROVER_TITLES = [
@@ -96,6 +97,16 @@ function resolveUserContext_(email) {
   };
 }
 
+function getUnitsList_() {
+  const rows = sheetToObjects_(SHEET_NAMES.UNIT);
+  return rows
+    .filter((r) => r.Division && String(r.Division).trim() !== '')
+    .map((r) => ({
+      division: String(r.Division).trim(),
+      group: r.Group ? String(r.Group).trim() : '',
+    }));
+}
+
 function getBootstrapContext(manualEmail) {
   let detectedEmail = '';
   try {
@@ -110,6 +121,7 @@ function getBootstrapContext(manualEmail) {
   } catch (e) {
     appUrl = '';
   }
+  const units = getUnitsList_();
 
   if (!activeEmail) {
     return {
@@ -118,6 +130,7 @@ function getBootstrapContext(manualEmail) {
       needsManualEmail: true,
       appUrl: appUrl,
       approverTitles: APPROVER_TITLES,
+      units: units,
     };
   }
 
@@ -129,6 +142,7 @@ function getBootstrapContext(manualEmail) {
     user: user,
     appUrl: appUrl,
     approverTitles: APPROVER_TITLES,
+    units: units,
   };
 }
 
@@ -160,14 +174,34 @@ function sendEmailSafe_(to, subject, htmlBody) {
 }
 
 function submitFpdRequest(payload) {
+  const reqNama = String(payload.req_nama || '').trim();
+  const reqNik = String(payload.req_nik || '').trim();
   const reqEmail = normalizeEmail_(payload.req_email);
+  const atasanNama = String(payload.atasan_nama || '').trim();
+  const atasanNik = String(payload.atasan_nik || '').trim();
   const atasanEmail = normalizeEmail_(payload.atasan_email);
-  if (!reqEmail || !atasanEmail) {
-    throw new Error('Email Requestor dan Email Atasan wajib diisi.');
-  }
+
+  const nameRegex = /^[A-Za-z\s]+$/;
+  const nikRegex = /^\d{6}$/;
+  const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+  if (!nameRegex.test(reqNama)) throw new Error('Nama Lengkap Requestor hanya boleh berisi huruf dan spasi.');
+  if (!nikRegex.test(reqNik)) throw new Error('NIK Requestor harus tepat 6 angka.');
+  if (!gmailRegex.test(reqEmail)) throw new Error('Email Requestor harus berakhiran @gmail.com.');
+  if (!nameRegex.test(atasanNama)) throw new Error('Nama Atasan hanya boleh berisi huruf dan spasi.');
+  if (!nikRegex.test(atasanNik)) throw new Error('NIK Atasan harus tepat 6 angka.');
+  if (!gmailRegex.test(atasanEmail)) throw new Error('Email Gmail Atasan harus berakhiran @gmail.com.');
   if (reqEmail === atasanEmail) {
     throw new Error('Email Atasan tidak boleh sama dengan Email Requestor.');
   }
+
+  let reqHp = String(payload.req_hp || '').replace(/\D/g, '');
+  if (reqHp.startsWith('62')) reqHp = reqHp.slice(2);
+  if (reqHp.startsWith('0')) reqHp = reqHp.slice(1);
+  if (reqHp.length < 8 || reqHp.length > 13) {
+    throw new Error('No. HP tidak valid (masukkan 8-13 digit setelah +62).');
+  }
+  const formattedHp = '+62' + reqHp;
 
   const noForm = generateNoForm_();
   const token = Utilities.getUuid();
@@ -178,13 +212,13 @@ function submitFpdRequest(payload) {
     noForm,
     now,
     'Menunggu Approval Atasan',
-    payload.req_nama || '',
-    payload.req_nik || '',
+    reqNama,
+    reqNik,
     payload.req_divisi || '',
     reqEmail,
-    payload.req_hp || '',
-    payload.atasan_nama || '',
-    payload.atasan_nik || '',
+    formattedHp,
+    atasanNama,
+    atasanNik,
     payload.atasan_divisi || '',
     atasanEmail,
     token,

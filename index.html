@@ -510,25 +510,30 @@
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label for="reqNama" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
-                  <input type="text" id="reqNama" required placeholder="Contoh: Ahmad Fauzi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                  <label for="reqNama" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap * <span class="text-[10px] font-normal text-slate-400 normal-case">(huruf saja)</span></label>
+                  <input type="text" id="reqNama" required pattern="[A-Za-z\s]+" title="Nama lengkap hanya boleh berisi huruf dan spasi" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')" placeholder="Contoh: Ahmad Fauzi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
                 </div>
                 <div>
-                  <label for="reqNik" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">NIK *</label>
-                  <input type="text" id="reqNik" required placeholder="Contoh: 202401001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                  <label for="reqNik" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">NIK * <span class="text-[10px] font-normal text-slate-400 normal-case">(6 angka)</span></label>
+                  <input type="text" id="reqNik" required maxlength="6" minlength="6" inputmode="numeric" pattern="\d{6}" title="NIK harus tepat 6 angka" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" placeholder="Contoh: 240101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 font-mono" />
                 </div>
                 <div>
                   <label for="reqDivisi" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Divisi / Unit Kerja *</label>
-                  <input type="text" id="reqDivisi" required placeholder="Contoh: Business Intelligence Unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                  <select id="reqDivisi" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-white">
+                    <option value="">-- Pilih Divisi / Unit Kerja --</option>
+                  </select>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="reqEmail" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email Requestor *</label>
-                    <input type="email" id="reqEmail" required placeholder="nama@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                    <label for="reqEmail" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email Requestor * <span class="text-[10px] font-normal text-slate-400 normal-case">(@gmail.com)</span></label>
+                    <input type="email" id="reqEmail" required pattern="^[a-zA-Z0-9._%+\-]+@gmail\.com$" title="Email harus berakhiran @gmail.com" placeholder="nama@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
                   </div>
                   <div>
-                    <label for="reqHp" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">No. HP *</label>
-                    <input type="text" id="reqHp" required placeholder="08123456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800" />
+                    <label for="reqHp" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">No. HP / WhatsApp *</label>
+                    <div class="flex items-stretch rounded-xl border border-slate-200 overflow-hidden focus-within:ring-2 focus-within:ring-brand-blue/20 focus-within:border-brand-blue">
+                      <span class="px-3 flex items-center bg-slate-100 text-slate-700 text-xs font-bold border-r border-slate-200 select-none">+62</span>
+                      <input type="tel" id="reqHp" required inputmode="numeric" minlength="8" maxlength="13" oninput="sanitizeHpInput(this)" placeholder="81234567890" class="w-full px-3 py-2.5 text-xs font-medium text-slate-800 focus:outline-none font-mono" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -541,20 +546,22 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div>
-                    <label for="atasanNama" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Atasan *</label>
-                    <input type="text" id="atasanNama" required placeholder="Nama Pejabat Atasan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                    <label for="atasanNama" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Atasan * <span class="text-[10px] font-normal text-slate-400">(huruf)</span></label>
+                    <input type="text" id="atasanNama" required pattern="[A-Za-z\s]+" title="Nama atasan hanya boleh berisi huruf dan spasi" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')" placeholder="Nama Pejabat Atasan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
                   </div>
                   <div>
-                    <label for="atasanNik" class="block text-[11px] font-bold text-slate-700 mb-1">NIK Atasan *</label>
-                    <input type="text" id="atasanNik" required placeholder="NIK Atasan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                    <label for="atasanNik" class="block text-[11px] font-bold text-slate-700 mb-1">NIK Atasan * <span class="text-[10px] font-normal text-slate-400">(6 angka)</span></label>
+                    <input type="text" id="atasanNik" required maxlength="6" minlength="6" inputmode="numeric" pattern="\d{6}" title="NIK atasan harus tepat 6 angka" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" placeholder="123456" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium font-mono" />
                   </div>
                   <div>
                     <label for="atasanDivisi" class="block text-[11px] font-bold text-slate-700 mb-1">Divisi / Unit Atasan *</label>
-                    <input type="text" id="atasanDivisi" required placeholder="Divisi / Unit Kerja" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                    <select id="atasanDivisi" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white">
+                      <option value="">-- Pilih Divisi --</option>
+                    </select>
                   </div>
                   <div>
                     <label for="atasanEmail" class="block text-[11px] font-bold text-slate-700 mb-1">Email Gmail Atasan *</label>
-                    <input type="email" id="atasanEmail" required placeholder="atasan@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                    <input type="email" id="atasanEmail" required pattern="^[a-zA-Z0-9._%+\-]+@gmail\.com$" title="Email atasan harus berakhiran @gmail.com" placeholder="atasan@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
                   </div>
                 </div>
               </div>
@@ -595,34 +602,60 @@
                 </div>
 
                 <div id="recurringPanel" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-                  <div class="flex flex-wrap gap-3">
-                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
-                      <input type="radio" name="frekuensiDetail" value="Harian" /> <span>Harian</span>
-                    </label>
-                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
-                      <input type="radio" name="frekuensiDetail" value="Mingguan" /> <span>Mingguan</span>
-                    </label>
-                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
-                      <input type="radio" name="frekuensiDetail" value="Bulanan" /> <span>Bulanan</span>
-                    </label>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Frekuensi Pengiriman *</label>
+                    <div class="flex flex-wrap gap-3">
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="radio" name="frekuensiDetail" value="Harian" onchange="updateFrequencyScheduleUI()" /> <span>Harian</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="radio" name="frekuensiDetail" value="Mingguan" onchange="updateFrequencyScheduleUI()" /> <span>Mingguan</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                        <input type="radio" name="frekuensiDetail" value="Bulanan" onchange="updateFrequencyScheduleUI()" /> <span>Bulanan</span>
+                      </label>
+                    </div>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label for="tglMulai" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Mulai</label>
-                      <input type="date" id="tglMulai" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                      <label for="tglMulai" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Mulai *</label>
+                      <input type="date" id="tglMulai" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
                     </div>
                     <div>
-                      <label for="tglBerakhir" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Berakhir</label>
-                      <input type="date" id="tglBerakhir" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                      <label for="tglBerakhir" class="block text-[11px] font-bold text-slate-700 mb-1">Tgl. Berakhir * <span class="text-[10px] font-normal text-slate-400">(maks. 1 thn)</span></label>
+                      <input type="date" id="tglBerakhir" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
                     </div>
                     <div>
-                      <label for="hariPengiriman" class="block text-[11px] font-bold text-slate-700 mb-1">Hari Pengiriman</label>
-                      <input type="text" id="hariPengiriman" placeholder="Misal: Setiap Senin" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                      <label for="waktuPengiriman" class="block text-[11px] font-bold text-slate-700 mb-1">Waktu Pengiriman *</label>
+                      <input type="time" id="waktuPengiriman" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
                     </div>
-                    <div>
-                      <label for="waktuPengiriman" class="block text-[11px] font-bold text-slate-700 mb-1">Waktu Pengiriman</label>
-                      <input type="time" id="waktuPengiriman" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                  </div>
+
+                  <!-- Harian: Info otomatis -->
+                  <div id="freqHarianInfo" class="hidden px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base text-brand-blue">event_repeat</span>
+                    <span>Jadwal Pengiriman: <strong class="text-brand-blue">Setiap Hari</strong> (otomatis untuk frekuensi Harian)</span>
+                  </div>
+
+                  <!-- Mingguan: Checkbox Senin - Minggu -->
+                  <div id="freqMingguanWrap" class="hidden space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Hari Pengiriman (Pilih minimal 1 hari) *</label>
+                    <div class="flex flex-wrap gap-2">
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Senin" /> Senin</label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Selasa" /> Selasa</label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Rabu" /> Rabu</label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Kamis" /> Kamis</label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Jumat" /> Jumat</label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Sabtu" /> Sabtu</label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer"><input type="checkbox" name="hariMingguan" value="Minggu" /> Minggu</label>
                     </div>
+                  </div>
+
+                  <!-- Bulanan: Multi-check Tanggal Pengiriman -->
+                  <div id="freqBulananWrap" class="hidden space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Tanggal Pengiriman (Bisa pilih lebih dari 1) *</label>
+                    <div id="bulananCheckboxes" class="grid grid-cols-7 sm:grid-cols-11 gap-1.5"></div>
                   </div>
                 </div>
               </div>
@@ -657,8 +690,17 @@
 
                 <div class="space-y-4">
                   <div>
-                    <label for="periodePenggunaan" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Periode Penggunaan Data *</label>
-                    <input type="text" id="periodePenggunaan" required placeholder="Contoh: 1 Jan 2027 - 31 Des 2027 (Maks. 1 Tahun)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Periode Penggunaan Data * <span class="text-[10px] font-normal text-slate-400 normal-case">(maks. 1 tahun)</span></label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <span class="block text-[10px] text-slate-400 mb-0.5">Mulai</span>
+                        <input type="date" id="periodeMulai" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                      </div>
+                      <div>
+                        <span class="block text-[10px] text-slate-400 mb-0.5">Berakhir</span>
+                        <input type="date" id="periodeBerakhir" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium" />
+                      </div>
+                    </div>
                   </div>
                   <div>
                     <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Media Pengiriman Data *</label>
@@ -677,11 +719,16 @@
                 </div>
               </div>
 
-              <div>
-                <label for="listPenerima" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  List Email Penerima Sharing Access <span class="text-slate-400 font-normal normal-case">(pisahkan dengan koma jika lebih dari 1)</span>
-                </label>
-                <input type="text" id="listPenerima" placeholder="user1@gmail.com, user2@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                    List Email Penerima Sharing Access <span class="text-slate-400 font-normal normal-case">(opsional, klik + untuk tambah)</span>
+                  </label>
+                  <button type="button" onclick="addRecipientRow()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-blue text-white text-[11px] font-bold hover:bg-brand-blue-hover">
+                    <span class="material-symbols-outlined text-sm">add</span> Tambah Penerima
+                  </button>
+                </div>
+                <div id="recipientRowsWrap" class="space-y-2"></div>
               </div>
             </div>
 
@@ -725,13 +772,13 @@
               </div>
 
               <div>
-                <label for="kriteriaPopulasi" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kriteria Populasi Permintaan Data *</label>
-                <textarea id="kriteriaPopulasi" rows="3" required placeholder="Contoh: Nasabah tabungan aktif per posisi akhir bulan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium"></textarea>
+                <label for="detailKolom" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Detail Kolom / Informasi Permintaan Data *</label>
+                <textarea id="detailKolom" rows="3" required placeholder="Contoh: No_CIF, Nama_Nasabah, Kode_Cabang, Saldo_Akhir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium"></textarea>
               </div>
 
               <div>
-                <label for="detailKolom" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Detail Kolom / Informasi Permintaan Data *</label>
-                <textarea id="detailKolom" rows="3" required placeholder="Contoh: No_CIF, Nama_Nasabah, Kode_Cabang, Saldo_Akhir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium"></textarea>
+                <label for="kriteriaPopulasi" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kriteria Populasi Permintaan Data *</label>
+                <textarea id="kriteriaPopulasi" rows="3" required placeholder="Contoh: Nasabah tabungan aktif per posisi akhir bulan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium"></textarea>
               </div>
             </div>
 
@@ -982,10 +1029,16 @@
       }
 
       async function bootApp(manualEmail = '') {
+        initBulananCheckboxes();
         if (!isGasEnv()) {
           // Local file preview fallback
+          populateUnitDropdowns([
+            { division: 'Analytics & AI Innovation', group: 'Data & Analytics' },
+            { division: 'Enterprise Data Platform', group: 'Data & Analytics' },
+            { division: 'IT Application Development', group: 'Information Technology' },
+          ]);
           applyUserContext({
-            email: 'preview@bankmuamalat.co.id',
+            email: 'preview@gmail.com',
             nama: 'Preview User',
             role: 'admin',
             jabatan: 'Administrator (Local Preview)',
@@ -994,6 +1047,7 @@
         }
         try {
           const res = await callGas('getBootstrapContext', manualEmail);
+          populateUnitDropdowns(res.units || []);
           if (!res.authenticated) {
             document.getElementById('authBootLoader').classList.add('hidden');
             document.getElementById('authManualBox').classList.remove('hidden');
@@ -1003,6 +1057,71 @@
         } catch (err) {
           alert('Gagal memuat sesi: ' + err.message);
         }
+      }
+
+      function populateUnitDropdowns(units) {
+        const ids = ['reqDivisi', 'atasanDivisi'];
+        ids.forEach((id) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const firstOpt = sel.options[0] ? sel.options[0].outerHTML : '<option value="">-- Pilih Divisi --</option>';
+          sel.innerHTML =
+            firstOpt +
+            units
+              .map((u) => {
+                const label = u.group ? `${u.division} (${u.group})` : u.division;
+                return `<option value="${u.division}">${label}</option>`;
+              })
+              .join('');
+        });
+      }
+
+      function sanitizeHpInput(el) {
+        let digits = el.value.replace(/\D/g, '');
+        if (digits.startsWith('62')) digits = digits.slice(2);
+        if (digits.startsWith('0')) digits = digits.slice(1);
+        el.value = digits.slice(0, 13);
+      }
+
+      function initBulananCheckboxes() {
+        const wrap = document.getElementById('bulananCheckboxes');
+        if (!wrap || wrap.children.length > 0) return;
+        const items = [];
+        for (let d = 1; d <= 31; d++) {
+          items.push(
+            `<label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold cursor-pointer hover:border-brand-blue"><input type="checkbox" name="tglBulanan" value="Tgl ${d}" /> ${d}</label>`
+          );
+        }
+        items.push(
+          `<label class="col-span-2 sm:col-span-3 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold cursor-pointer hover:border-brand-blue"><input type="checkbox" name="tglBulanan" value="Akhir Bulan" /> Akhir Bulan</label>`
+        );
+        wrap.innerHTML = items.join('');
+      }
+
+      function updateFrequencyScheduleUI() {
+        const freq = document.querySelector('input[name="frekuensiDetail"]:checked')?.value || '';
+        document.getElementById('freqHarianInfo').classList.toggle('hidden', freq !== 'Harian');
+        document.getElementById('freqMingguanWrap').classList.toggle('hidden', freq !== 'Mingguan');
+        document.getElementById('freqBulananWrap').classList.toggle('hidden', freq !== 'Bulanan');
+      }
+
+      function addRecipientRow(val = '') {
+        const wrap = document.getElementById('recipientRowsWrap');
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <input type="email" name="recipientEmailItem" value="${val}" placeholder="penerima@gmail.com" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white" />
+          <button type="button" onclick="this.parentElement.remove()" title="Hapus" class="p-2 rounded-xl border border-slate-200 text-red-600 hover:bg-red-50">
+            <span class="material-symbols-outlined text-base block leading-none">remove</span>
+          </button>
+        `;
+        wrap.appendChild(row);
+      }
+
+      function getDiffDays(startStr, endStr) {
+        const s = new Date(startStr);
+        const e = new Date(endStr);
+        return Math.round((e - s) / (1000 * 60 * 60 * 24));
       }
 
       function handleManualAuthSubmit(e) {
@@ -1101,6 +1220,7 @@
       function toggleRecurringFields() {
         const val = document.querySelector('input[name="isBerulang"]:checked')?.value;
         document.getElementById('recurringPanel').classList.toggle('hidden', val !== 'Berulang');
+        if (val === 'Berulang') updateFrequencyScheduleUI();
       }
 
       function openClassificationModal() {
@@ -1116,37 +1236,109 @@
         const errBox = document.getElementById('formErrBox');
         errBox.classList.add('hidden');
 
+        const showErr = (msg) => {
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+          errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        const reqNama = document.getElementById('reqNama').value.trim();
+        const reqNik = document.getElementById('reqNik').value.trim();
+        const reqEmail = document.getElementById('reqEmail').value.trim().toLowerCase();
+        const reqHpRaw = document.getElementById('reqHp').value.trim();
+        const atasanNama = document.getElementById('atasanNama').value.trim();
+        const atasanNik = document.getElementById('atasanNik').value.trim();
+        const atasanEmail = document.getElementById('atasanEmail').value.trim().toLowerCase();
+
+        const nameRegex = /^[A-Za-z\s]+$/;
+        const nikRegex = /^\d{6}$/;
+        const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+        if (!nameRegex.test(reqNama)) return showErr('Nama Lengkap Requestor hanya boleh berisi huruf dan spasi.');
+        if (!nikRegex.test(reqNik)) return showErr('NIK Requestor harus tepat 6 angka.');
+        if (!gmailRegex.test(reqEmail)) return showErr('Email Requestor harus berakhiran @gmail.com.');
+        if (!/^\d{8,13}$/.test(reqHpRaw)) return showErr('No. HP harus 8–13 digit angka setelah +62 (tanpa angka 0 di depan).');
+        if (!nameRegex.test(atasanNama)) return showErr('Nama Atasan hanya boleh berisi huruf dan spasi.');
+        if (!nikRegex.test(atasanNik)) return showErr('NIK Atasan harus tepat 6 angka.');
+        if (!gmailRegex.test(atasanEmail)) return showErr('Email Gmail Atasan harus berakhiran @gmail.com.');
+        if (reqEmail === atasanEmail) return showErr('Email Atasan tidak boleh sama dengan Email Requestor.');
+
+        // Periode Penggunaan Data (max 1 year)
+        const pStart = document.getElementById('periodeMulai').value;
+        const pEnd = document.getElementById('periodeBerakhir').value;
+        if (!pStart || !pEnd) return showErr('Periode Penggunaan Data (Mulai & Berakhir) wajib diisi.');
+        const pDiff = getDiffDays(pStart, pEnd);
+        if (pDiff < 0) return showErr('Tanggal Berakhir Periode Penggunaan tidak boleh lebih awal dari Tanggal Mulai.');
+        if (pDiff > 366) return showErr('Periode Penggunaan Data maksimum adalah 1 tahun (366 hari).');
+
+        // Recurring validation
+        const isBerulang = document.querySelector('input[name="isBerulang"]:checked')?.value || 'Tidak Berulang';
+        let freqDetail = '';
+        let tglMulai = '';
+        let tglBerakhir = '';
+        let waktuPengiriman = '';
+        let hariPengiriman = '';
+
+        if (isBerulang === 'Berulang') {
+          freqDetail = document.querySelector('input[name="frekuensiDetail"]:checked')?.value || '';
+          tglMulai = document.getElementById('tglMulai').value;
+          tglBerakhir = document.getElementById('tglBerakhir').value;
+          waktuPengiriman = document.getElementById('waktuPengiriman').value;
+
+          if (!freqDetail) return showErr('Pilih frekuensi pengiriman (Harian / Mingguan / Bulanan).');
+          if (!tglMulai || !tglBerakhir || !waktuPengiriman) {
+            return showErr('Untuk permintaan Berulang, Tgl. Mulai, Tgl. Berakhir, dan Waktu Pengiriman wajib diisi.');
+          }
+          const rDiff = getDiffDays(tglMulai, tglBerakhir);
+          if (rDiff < 0) return showErr('Tgl. Berakhir pengiriman berulang tidak boleh lebih awal dari Tgl. Mulai.');
+          if (rDiff > 366) return showErr('Rentang pengiriman berulang maksimum adalah 1 tahun.');
+
+          if (freqDetail === 'Harian') {
+            hariPengiriman = 'Setiap Hari';
+          } else if (freqDetail === 'Mingguan') {
+            const days = Array.from(document.querySelectorAll('input[name="hariMingguan"]:checked')).map((el) => el.value);
+            if (!days.length) return showErr('Pilih minimal 1 hari pengiriman untuk frekuensi Mingguan.');
+            hariPengiriman = days.join(', ');
+          } else if (freqDetail === 'Bulanan') {
+            const dates = Array.from(document.querySelectorAll('input[name="tglBulanan"]:checked')).map((el) => el.value);
+            if (!dates.length) return showErr('Pilih minimal 1 tanggal pengiriman untuk frekuensi Bulanan.');
+            hariPengiriman = dates.join(', ');
+          }
+        }
+
         const pengguna = Array.from(document.querySelectorAll('input[name="penggunaData"]:checked')).map((el) => el.value);
         const media = Array.from(document.querySelectorAll('input[name="mediaPengiriman"]:checked')).map((el) => el.value);
         const jenisData = Array.from(document.querySelectorAll('input[name="jenisData"]:checked')).map((el) => el.value);
 
         if (!pengguna.length || !media.length || !jenisData.length) {
-          errBox.textContent = 'Pilih minimal 1 opsi untuk Pengguna Data, Media Pengiriman, dan Jenis Data.';
-          errBox.classList.remove('hidden');
-          return;
+          return showErr('Pilih minimal 1 opsi untuk Pengguna Data, Media Pengiriman, dan Jenis Data.');
         }
 
+        const recipientEmails = Array.from(document.querySelectorAll('input[name="recipientEmailItem"]'))
+          .map((el) => el.value.trim().toLowerCase())
+          .filter(Boolean);
+
         const payload = {
-          req_nama: document.getElementById('reqNama').value.trim(),
-          req_nik: document.getElementById('reqNik').value.trim(),
-          req_divisi: document.getElementById('reqDivisi').value.trim(),
-          req_email: document.getElementById('reqEmail').value.trim(),
-          req_hp: document.getElementById('reqHp').value.trim(),
-          atasan_nama: document.getElementById('atasanNama').value.trim(),
-          atasan_nik: document.getElementById('atasanNik').value.trim(),
-          atasan_divisi: document.getElementById('atasanDivisi').value.trim(),
-          atasan_email: document.getElementById('atasanEmail').value.trim(),
+          req_nama: reqNama,
+          req_nik: reqNik,
+          req_divisi: document.getElementById('reqDivisi').value,
+          req_email: reqEmail,
+          req_hp: '+62' + reqHpRaw,
+          atasan_nama: atasanNama,
+          atasan_nik: atasanNik,
+          atasan_divisi: document.getElementById('atasanDivisi').value,
+          atasan_email: atasanEmail,
           tujuan: document.getElementById('tujuanPermintaan').value.trim(),
-          is_berulang: document.querySelector('input[name="isBerulang"]:checked')?.value || 'Tidak Berulang',
-          frekuensi_detail: document.querySelector('input[name="frekuensiDetail"]:checked')?.value || '',
-          tgl_mulai: document.getElementById('tglMulai').value,
-          tgl_berakhir: document.getElementById('tglBerakhir').value,
-          hari_pengiriman: document.getElementById('hariPengiriman').value.trim(),
-          waktu_pengiriman: document.getElementById('waktuPengiriman').value,
+          is_berulang: isBerulang,
+          frekuensi_detail: freqDetail,
+          tgl_mulai: tglMulai,
+          tgl_berakhir: tglBerakhir,
+          hari_pengiriman: hariPengiriman,
+          waktu_pengiriman: waktuPengiriman,
           pengguna_data: pengguna.join(', '),
-          periode_penggunaan: document.getElementById('periodePenggunaan').value.trim(),
+          periode_penggunaan: `${pStart} s/d ${pEnd}`,
           media_pengiriman: media.join(', '),
-          list_penerima: document.getElementById('listPenerima').value.trim(),
+          list_penerima: recipientEmails.join(', '),
           jenis_data: jenisData.join(', '),
           kriteria_populasi: document.getElementById('kriteriaPopulasi').value.trim(),
           detail_kolom: document.getElementById('detailKolom').value.trim(),
@@ -1158,12 +1350,12 @@
           const res = await callGas('submitFpdRequest', payload);
           alert('Pengajuan FPD berhasil dibuat dengan No. Form: ' + res.noForm + '. Email approval telah dikirim ke Atasan.');
           document.getElementById('fpdForm').reset();
+          document.getElementById('recipientRowsWrap').innerHTML = '';
           document.getElementById('reqEmail').value = CURRENT_USER.email;
           toggleRecurringFields();
           switchTab('riwayat');
         } catch (err) {
-          errBox.textContent = err.message;
-          errBox.classList.remove('hidden');
+          showErr(err.message);
         } finally {
           btn.disabled = false;
         }
